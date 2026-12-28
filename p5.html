@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="透過生命軌跡圖回顧過去、看見現在，也描繪未來。">
+
+    <title>畫畫生命軌跡｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today5.css" rel="stylesheet">
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today5.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo" src="images/TLOGO.png" alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p5-page">
+
+    <!-- Hero 主視覺 -->
+
+    <section class="hero-tree">
+        <img src="images/treedraw.png"
+             alt="在生命樹下描繪自己的生命軌跡">
+    </section>
+
+    <!-- 全站探索進度 -->
+
+    <div id="life-progress" class="life-progress"></div>
+
+    <div class="p5-content">
+
+        <!-- 開場引言 -->
+
+        <section class="trajectory-intro">
+
+            <h1>畫畫我的生命軌跡</h1>
+
+            <p>
+                每一道年輪，都記錄著生命的高低起伏。<br>
+                邀請您回望過去、看見現在，也描繪未來。
+            </p>
+
+            <p class="intro-ending">
+                生命軌跡沒有標準答案，依照自己的感受自由描繪即可。
+            </p>
+
+        </section>
+
+        <!-- 記錄重要生命事件 -->
+
+        <section class="event-panel">
+
+            <h2>記錄生命中的重要時刻</h2>
+
+            <p class="panel-description">
+                生命中是否有哪些重要的關卡、轉折，
+                或讓您特別在意的經歷？
+                <strong>試著先回想兩至三個重要時刻。</strong>
+            </p>
+
+            <div class="basic-info">
+
+                <div class="input-group">
+
+                    <label for="userName">您的暱稱（選填）</label>
+
+                    <input type="text"
+                           id="userName"
+                           placeholder="例如：小樹">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="currentAge">現在的年齡</label>
+
+                    <input type="number"
+                           id="currentAge"
+                           min="0"
+                           max="120"
+                           step="1"
+                           placeholder="請輸入目前年齡">
+
+                </div>
+
+            </div>
+
+            <div class="score-guide">
+
+                請以 <strong>0～100 分</strong> 表達您當時的整體生命感受。
+
+                <div class="score-labels">
+                    <span>0 分｜低潮</span>
+                    <span>50 分｜平穩</span>
+                    <span>100 分｜幸福</span>
+                </div>
+
+            </div>
+
+            <!-- 由 JS 自動產生生命事件欄位 -->
+
+            <div id="eventList" class="event-list"></div>
+
+            <button type="button"
+                    id="addEventBtn"
+                    class="add-event-btn">
+                ＋ 新增重要時刻
+            </button>
+
+        </section>
+
+        <!-- 自動產生生命軌跡圖 -->
+
+        <section class="canvas-card">
+
+            <div class="canvas-top">
+
+                <h2 id="displayTitle">我的生命軌跡圖</h2>
+
+                <div class="today" id="todayText"></div>
+
+            </div>
+
+            <p class="canvas-hint">
+                填寫年齡及感受分數後，生命軌跡會自動產生。
+                您也可以直接點擊圖表新增事件，或拖曳圓點調整位置。
+            </p>
+
+            <div class="canvas-box">
+
+                <canvas id="lifeCanvas"
+                        aria-label="生命軌跡圖，亦可透過上方欄位填寫及編輯">
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- 未來生命目標 -->
+
+        <section class="future-reflection">
+
+            <h2>我希望未來……</h2>
+
+            <p>
+                回顧這些生命中的重要時刻，
+                您發現自己最在意的是什麼？
+            </p>
+
+            <p>
+                <strong>
+                    未來的自己，希望過著怎樣的生活？
+                    有沒有想完成的心願或目標？
+                </strong>
+            </p>
+
+            <textarea id="futureGoal"
+                      rows="4"
+                      placeholder="寫下您對未來生活的期待、想珍惜的事物，或想完成的生命目標……"></textarea>
+
+            <p class="future-hint">
+                若想將未來的目標描繪在生命軌跡圖上，
+                也可以新增事件，填入預期年齡及感受分數。
+            </p>
+
+        </section>
+
+        <!-- 紀錄保存 -->
+
+        <section class="record-tools">
+
+            <div class="btn-group">
+
+                <button type="button" id="saveBtn">
+                    暫存進度
+                </button>
+
+                <button type="button" id="downloadBtn">
+                    下載圖片
+                </button>
+
+                <button type="button" id="exportJsonBtn">
+                    下載可編輯檔
+                </button>
+
+                <button type="button" id="importJsonBtn">
+                    匯入繼續編輯
+                </button>
+
+                <button type="button" id="clearBtn">
+                    清除重畫
+                </button>
+
+                <input type="file"
+                       id="importJsonInput"
+                       accept=".json,application/json"
+                       hidden>
+
+            </div>
+
+            <div id="trajectorySaveStatus"
+                 class="save-status"
+                 role="status"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- 上一站與下一站 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p3.html"
+                   class="life-button secondary">
+                    ← 上一站
+                </a>
+
+                <a href="p2.html"
+                   class="life-button"
+                   id="nextJourneyBtn">
+                    下一站｜想想醫療選擇 →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+</footer>
+
+</body>
+
+</html>

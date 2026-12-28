@@ -1,0 +1,609 @@
+/* ========================================
+   P5｜畫畫生命軌跡・第三版
+======================================== */
+
+.p5-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
+
+/* Hero */
+
+.hero-tree {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* 探索進度 */
+
+.p5-page .life-progress {
+    width: 96%;
+    margin: 14px auto 0;
+    padding: 12px 22px;
+
+    background: rgba(254,250,224,0.86);
+    border: 1px solid rgba(169,132,103,0.16);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108,88,76,0.06);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e0dfce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #87986a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* 主要內容 */
+
+.p5-content {
+    width: 96%;
+    margin: 14px auto 40px;
+}
+
+/* 開場引言 */
+
+.trajectory-intro {
+    text-align: center;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+}
+
+.trajectory-intro h1 {
+    font-size: 32px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+.trajectory-intro p {
+    font-size: 18px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.trajectory-intro .intro-ending {
+    color: #65764c;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* 內容卡片 */
+
+.p5-page .event-panel,
+.p5-page .canvas-card,
+.p5-page .future-reflection,
+.p5-page .record-tools {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 20px;
+    padding: 24px 28px;
+
+    background: #fefae0;
+    border: 1px solid rgba(169,132,103,0.18);
+    border-radius: 24px;
+
+    box-shadow: 0 6px 18px rgba(108,88,76,0.08);
+}
+
+.p5-page h2 {
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.panel-description {
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0 0 18px;
+}
+
+/* 基本資料 */
+
+.basic-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.input-group label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.p5-page input[type="text"],
+.p5-page input[type="number"],
+.p5-page textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background: #fffdf0;
+    color: #6c584c;
+
+    border: 1px solid rgba(108,88,76,0.3);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.p5-page textarea {
+    resize: vertical;
+}
+
+.p5-page input:focus,
+.p5-page textarea:focus {
+    outline: 2px solid #87986a;
+    outline-offset: 1px;
+}
+
+/* 感受分數說明 */
+
+.score-guide {
+    margin-bottom: 16px;
+    padding: 12px 18px;
+
+    background: #e9eddf;
+    color: #586b42;
+    border-radius: 14px;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.score-labels {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* 生命事件欄位 */
+
+.event-list {
+    display: grid;
+    gap: 12px;
+}
+
+.event-row {
+    display: grid;
+    grid-template-columns: 44px 110px minmax(0,1fr) 150px 46px;
+    gap: 14px;
+    align-items: end;
+
+    padding: 16px 18px;
+
+    background: #fffdf0;
+    border: 2px solid transparent;
+    border-radius: 18px;
+}
+
+.event-row.selected {
+    border-color: #87986a;
+    background: #f3f5e9;
+}
+
+.event-number {
+    width: 36px;
+    height: 36px;
+    align-self: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #a98467;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+/* 移除事件按鈕 */
+
+.remove-event-btn {
+    width: 42px;
+    height: 46px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #eee5d8;
+    color: #6c584c;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.remove-event-btn:hover {
+    background: #d9c6b6;
+}
+
+/* 新增生命事件 */
+
+.add-event-btn {
+    display: block;
+    width: 100%;
+
+    margin-top: 14px;
+    padding: 12px;
+
+    background: transparent;
+    color: #65764c;
+
+    border: 2px dashed #87986a;
+    border-radius: 15px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-event-btn:hover {
+    background: #e9eddf;
+}
+
+/* 生命軌跡圖 */
+
+.canvas-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.canvas-top h2 {
+    margin-bottom: 0;
+}
+
+.today {
+    font-size: 14px;
+    color: #857264;
+}
+
+.canvas-hint {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 12px 0 16px;
+}
+
+.canvas-box {
+    width: 100%;
+    overflow: hidden;
+    background: #fffdf0;
+    border-radius: 18px;
+}
+
+#lifeCanvas {
+    display: block;
+    width: 100%;
+    height: 460px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* 未來目標 */
+
+.p5-page .future-reflection {
+    background: #eef1e3;
+    border-color: rgba(121,137,94,0.22);
+}
+
+.future-reflection h2 {
+    color: #65764c;
+}
+
+.future-reflection p {
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0 0 10px;
+}
+
+.future-reflection textarea {
+    margin-top: 14px;
+    min-height: 120px;
+}
+
+.future-reflection .future-hint {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: #65764c;
+}
+
+/* 紀錄保存 */
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-group button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 24px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    background: #6c584c;
+    color: #fffdf0;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-group button:hover {
+    background: #a98467;
+    transform: translateY(-2px);
+}
+
+#saveBtn {
+    background: #79895e;
+}
+
+#clearBtn {
+    background: #a98467;
+}
+
+.save-status {
+    min-height: 20px;
+    margin-top: 10px;
+
+    text-align: center;
+    font-size: 14px;
+    color: #65764c;
+}
+
+/* 前往下一站 */
+
+.journey-actions {
+    padding: 10px 0;
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.journey-buttons .life-button {
+    display: inline-block;
+    padding: 14px 28px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.journey-buttons .life-button:hover {
+    background: #65764c;
+    transform: translateY(-2px);
+}
+
+.journey-buttons .secondary {
+    background: #e2ddca;
+    color: #6c584c;
+}
+
+.journey-buttons .secondary:hover {
+    background: #d5cfb9;
+}
+
+/* 平板 */
+
+@media screen and (max-width: 1100px) {
+
+    .hero-tree img {
+        height: 280px;
+    }
+
+    .event-row {
+        grid-template-columns: 36px 90px minmax(0,1fr) 120px 42px;
+        gap: 10px;
+    }
+
+    #lifeCanvas {
+        height: 420px;
+    }
+
+}
+
+/* 手機版 */
+
+@media screen and (max-width: 900px) {
+
+    .hero-tree img {
+        height: 190px;
+    }
+
+    .p5-page .life-progress {
+        padding: 10px 14px;
+        margin-top: 10px;
+        border-radius: 14px;
+    }
+
+    .progress-label {
+        font-size: 13px;
+    }
+
+    .p5-content {
+        width: 96%;
+        margin-top: 10px;
+    }
+
+    .trajectory-intro {
+        padding: 20px 12px;
+        margin-bottom: 10px;
+    }
+
+    .trajectory-intro h1 {
+        font-size: 25px;
+    }
+
+    .trajectory-intro p {
+        font-size: 16px;
+    }
+
+    .p5-page .event-panel,
+    .p5-page .canvas-card,
+    .p5-page .future-reflection,
+    .p5-page .record-tools {
+        padding: 18px 14px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+    }
+
+    .p5-page h2 {
+        font-size: 22px;
+    }
+
+    .panel-description {
+        font-size: 15px;
+    }
+
+    .basic-info {
+        gap: 10px;
+    }
+
+    .event-row {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+        padding: 12px;
+        align-items: center;
+    }
+
+    .event-number {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .event-age {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .event-score {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .event-text {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .remove-event-btn {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        height: 36px;
+        width: 36px;
+    }
+
+    .score-guide {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .score-labels {
+        font-size: 12px;
+    }
+
+    .canvas-hint {
+        font-size: 14px;
+    }
+
+    #lifeCanvas {
+        height: 350px;
+    }
+
+    .future-reflection p {
+        font-size: 15px;
+    }
+
+    .btn-group {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .btn-group button {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}

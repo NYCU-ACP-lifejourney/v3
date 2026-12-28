@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>想想醫療選擇｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today2.css" rel="stylesheet">
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today2.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo" src="images/TLOGO.png" alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p2-page">
+
+    <!-- 主視覺 -->
+
+    <section class="hero-tree">
+
+        <img src="images/pmedical.png"
+             alt="生命樹下的醫療照護與溝通">
+
+    </section>
+
+    <!-- 探索進度 -->
+
+    <div id="life-progress" class="life-progress"></div>
+
+    <div class="p2-content">
+
+        <!-- 開場引言 -->
+
+        <section class="medical-intro">
+
+            <h1>讓末期醫療決策成為生命的一部分</h1>
+
+            <p>
+                醫療可以支持身體功能，也可能延續生命。
+            </p>
+
+            <p>
+                然而，當生命需要醫療器材的陪伴，
+                <strong>您期待的是怎樣的生活？</strong>
+            </p>
+
+        </section>
+
+        <!-- 認識身體與醫療器材 -->
+
+        <section class="medical-section">
+
+            <div class="section-heading">
+
+                <h2>當身體卡頓，可以靠哪些儀器維持呢？</h2>
+
+                <p>
+                    點選醫療器材，了解它們如何協助身體維持功能。
+                </p>
+
+            </div>
+
+            <div class="medical-layout">
+
+                <!-- 左側人體圖 -->
+
+                <section class="body-section">
+
+                    <h3>認識我們的身體</h3>
+
+                    <div class="body-image-wrap">
+
+                        <img src="images/tbody.jpg"
+                             alt="人體心臟、肺臟、腎臟及腸胃道示意圖"
+                             class="body-image">
+
+                    </div>
+
+                </section>
+
+                <!-- 右側醫療器材 -->
+
+                <section class="device-section">
+
+                    <div class="device-list">
+
+                        <!-- 心臟 -->
+
+                        <button type="button"
+                                class="device-card"
+                                data-device="aed">
+
+                            <img src="images/AED (2).png"
+                                 alt="自動體外心臟電擊去顫器">
+
+                            <span class="device-text">
+
+                                <span class="organ-label">心臟</span>
+
+                                <span class="device-title">
+                                    急救小幫手
+                                </span>
+
+                                <span class="device-name">
+                                    心肺復甦術與 AED
+                                </span>
+
+                                <span class="device-description">
+                                    心跳停止時，心肺復甦術可協助維持血液循環，
+                                    AED 則可針對適合電擊的異常心律提供電擊。
+                                </span>
+
+                                <span class="device-action">
+                                    點選了解更多 →
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                        <!-- 肺臟 -->
+
+                        <button type="button"
+                                class="device-card"
+                                data-device="respirator">
+
+                            <img src="images/R.png"
+                                 alt="呼吸器">
+
+                            <span class="device-text">
+
+                                <span class="organ-label">肺臟</span>
+
+                                <span class="device-title">
+                                    呼吸小幫手
+                                </span>
+
+                                <span class="device-name">
+                                    呼吸器
+                                </span>
+
+                                <span class="device-description">
+                                    當自主呼吸不足時，
+                                    呼吸器可以協助空氣進出肺部，
+                                    支持呼吸功能。
+                                </span>
+
+                                <span class="device-action">
+                                    點選了解更多 →
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                        <!-- 腎臟 -->
+
+                        <button type="button"
+                                class="device-card"
+                                data-device="hd">
+
+                            <img src="images/HD.png"
+                                 alt="血液透析設備">
+
+                            <span class="device-text">
+
+                                <span class="organ-label">腎臟</span>
+
+                                <span class="device-title">
+                                    身體清道夫
+                                </span>
+
+                                <span class="device-name">
+                                    血液透析
+                                </span>
+
+                                <span class="device-description">
+                                    當腎臟功能不足時，
+                                    血液透析可以協助移除體內多餘的水分與代謝廢物。
+                                </span>
+
+                                <span class="device-action">
+                                    點選了解更多 →
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                        <!-- 腸胃道 -->
+
+                        <button type="button"
+                                class="device-card"
+                                data-device="nutrition">
+
+                            <img src="images/NG.png"
+                                 alt="人工營養及流體餵養">
+
+                            <span class="device-text">
+
+                                <span class="organ-label">腸胃道</span>
+
+                                <span class="device-title">
+                                    能量加油站
+                                </span>
+
+                                <span class="device-name">
+                                    人工營養及流體餵養
+                                </span>
+
+                                <span class="device-description">
+                                    當無法由口攝取足夠的營養或水分時，
+                                    可以透過適當的管路提供營養或水分支持。
+                                </span>
+
+                                <span class="device-action">
+                                    點選了解更多 →
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- 醫療的幫助及挑戰 -->
+
+        <section class="challenge-section">
+
+            <h2>當醫療成為生命的一部分……</h2>
+
+            <div class="challenge-grid">
+
+                <article class="challenge-card">
+
+                    <h3>生命的延續</h3>
+
+                    <p>
+                        醫療可能幫助我們度過疾病危機，
+                        也可能讓我們有更多時間與重要的人相處。
+                    </p>
+
+                </article>
+
+                <article class="challenge-card">
+
+                    <h3>身體的恢復</h3>
+
+                    <p>
+                        醫療可以支持身體功能，
+                        但不一定能讓身體恢復到原本的狀態。
+                    </p>
+
+                </article>
+
+                <article class="challenge-card">
+
+                    <h3>生活的改變</h3>
+
+                    <p>
+                        接受醫療可能伴隨身體不適、
+                        生活方式的改變或長期依賴醫療器材。
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 病人自主權利 -->
+
+        <section class="rights-section">
+
+            <h2>認識《病人自主權利法》</h2>
+
+            <p>
+                病人有權了解自己的病情、醫療選項、
+                可能的效益與風險，
+                並在法律規範下參與及決定醫療選擇。
+            </p>
+
+            <p>
+                <strong>醫療選擇並不是只有接受或拒絕。</strong>
+                我們也可以與醫療團隊討論治療的目標、
+                嘗試治療的時間，以及何時需要重新評估。
+            </p>
+
+        </section>
+
+        <!-- AD 臨床情境 -->
+
+        <section class="condition-section">
+
+            <div class="section-heading">
+
+                <h2>假如有一天，您面臨以下情境……</h2>
+
+                <p>
+                    讓我們一起認識預立醫療決定（AD）
+                    所涉及的特定臨床條件。
+                </p>
+
+            </div>
+
+            <div class="condition-grid">
+
+                <article class="condition-card">
+
+                    <span class="condition-number">01</span>
+
+                    <div>
+                        <h3>末期病人</h3>
+                        <p>
+                            疾病已無法治癒，
+                            生命逐漸走向末期，
+                            並符合末期病人的臨床判定。
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="condition-card">
+
+                    <span class="condition-number">02</span>
+
+                    <div>
+                        <h3>不可逆轉之昏迷狀況</h3>
+                        <p>
+                            處於昏迷狀態，
+                            經專業醫療評估已無法逆轉。
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="condition-card">
+
+                    <span class="condition-number">03</span>
+
+                    <div>
+                        <h3>永久植物人狀態</h3>
+                        <p>
+                            無法呈現可辨識的意識反應，
+                            且符合永久植物人狀態的臨床判定。
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="condition-card">
+
+                    <span class="condition-number">04</span>
+
+                    <div>
+                        <h3>極重度失智</h3>
+                        <p>
+                            認知及生活功能嚴重受損，
+                            並符合極重度失智的臨床條件。
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="condition-card">
+
+                    <span class="condition-number">05</span>
+
+                    <div>
+                        <h3>其他經中央主管機關公告之疾病狀況</h3>
+                        <p>
+                            符合主管機關公告的特定疾病或臨床條件，
+                            例如疾病無法治癒、痛苦難以忍受，
+                            且依當時醫療水準無其他合適解決方法之情形。
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="condition-card">
+
+                    <span class="condition-number">06</span>
+
+                    <div>
+                        <h3>最低意識狀態</h3>
+                        <p>
+                            仍可能出現有限且不穩定的意識反應，
+                            與外界互動及溝通能力受到限制。
+                        </p>
+
+                        <p class="law-update">
+                            2026年12月22日三讀修法新增，
+                            正式適用依公布施行規定。
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="condition-note">
+                上述內容為簡要衛教說明，
+                實際適用條件仍須依現行法規及專業醫療評估認定。
+            </p>
+
+        </section>
+
+        <!-- 個人醫療選擇 -->
+
+        <section class="medical-choice-section">
+
+            <h2>想想我的醫療選擇</h2>
+
+            <p class="choice-intro">
+                想像未來可能面臨的生命情境，
+                您會期待醫療如何陪伴自己的生命？
+            </p>
+
+            <p class="choice-intro">
+                <strong>
+                    此刻，您對以下兩種醫療方式的整體想法比較接近哪一種？
+                </strong>
+            </p>
+
+            <!-- JS 產生兩種醫療選擇 -->
+
+            <div id="generalChoices"
+                 class="choice-grid"></div>
+
+            <!-- 依不同情境進一步思考 -->
+
+            <details class="scenario-details">
+
+                <summary>
+                    不同情境，我可能有不同的選擇（選填）
+                </summary>
+
+                <div class="scenario-content">
+
+                    <p>
+                        如果您的醫療選擇會隨著臨床情境而改變，
+                        可以選擇想進一步思考的情境，再分別填寫。
+                    </p>
+
+                    <label for="scenarioSelect">
+                        選擇想進一步思考的情境
+                    </label>
+
+                    <select id="scenarioSelect">
+
+                        <option value="">請選擇情境</option>
+
+                        <option value="terminal">
+                            末期病人
+                        </option>
+
+                        <option value="coma">
+                            不可逆轉之昏迷狀況
+                        </option>
+
+                        <option value="vegetative">
+                            永久植物人狀態
+                        </option>
+
+                        <option value="dementia">
+                            極重度失智
+                        </option>
+
+                        <option value="other">
+                            其他經中央主管機關公告之疾病狀況
+                        </option>
+
+                        <option value="minimal">
+                            最低意識狀態（修法新增）
+                        </option>
+
+                    </select>
+
+                    <div id="scenarioChoices"
+                         class="choice-grid"></div>
+
+                    <div id="scenarioRecap"
+                         class="scenario-recap"></div>
+
+                </div>
+
+            </details>
+
+            <p class="choice-note">
+
+                以上為個人醫療意願與價值探索練習，
+                <strong>並非正式預立醫療決定書，不具法律效力。</strong>
+                不同情境的選擇可有不同，也可暫時保留。
+
+            </p>
+
+            <div id="medicalSaveStatus"
+                 class="save-status"
+                 role="status"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- 上一站與下一站 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p5.html"
+                   class="life-button secondary">
+                    ← 上一站｜畫畫生命軌跡
+                </a>
+
+                <a href="p4.html"
+                   id="nextPageBtn"
+                   class="life-button">
+                    下一站｜聊聊重要關係 →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- 醫療器材詳細介紹視窗 -->
+
+<dialog id="deviceDialog"
+        class="device-dialog"
+        aria-labelledby="dialogTitle">
+
+    <div class="dialog-header">
+
+        <div>
+
+            <span id="dialogCategory"
+                  class="dialog-category"></span>
+
+            <h2 id="dialogTitle"></h2>
+
+        </div>
+
+        <button type="button"
+                id="closeDialogBtn"
+                class="dialog-close"
+                aria-label="關閉醫療器材介紹">
+            ×
+        </button>
+
+    </div>
+
+    <div class="dialog-content">
+
+        <div class="dialog-image-area">
+
+            <div class="image-toolbar">
+
+                <span>醫療處置示意圖片</span>
+
+                <button type="button"
+                        id="imageZoomBtn"
+                        aria-pressed="false">
+                    放大圖片 ＋
+                </button>
+
+            </div>
+
+            <div id="dialogImageScroll"
+                 class="dialog-image-scroll">
+
+                <img id="dialogImage"
+                     alt="醫療處置示意圖片">
+
+            </div>
+
+        </div>
+
+        <article class="dialog-info benefit-info">
+
+            <h3>醫療可以提供的幫助</h3>
+
+            <p id="dialogBenefit"></p>
+
+        </article>
+
+        <article class="dialog-info challenge-info">
+
+            <h3>可能面臨的挑戰</h3>
+
+            <p id="dialogChallenge"></p>
+
+        </article>
+
+        <p class="dialog-reminder">
+            實際治療方式與效果因個人病況而異，
+            應與醫療團隊討論。
+        </p>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="life-button"
+                    id="finishReadingBtn">
+                返回醫療探索
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<footer>
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="探索未來照顧安排、醫療委任代理人與生命價值傳承。">
+
+    <title>寫寫未來準備｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today7.css" rel="stylesheet">
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today7.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- Header / NAV -->
+
+<header>
+
+    <a href="index.html" class="logo-link">
+
+        <img class="logo"
+             src="images/TLOGO.png"
+             alt="網站Logo">
+
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">
+        &#9776;
+    </label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p7-page">
+
+    <!-- Hero主視覺 -->
+
+    <section class="hero-tree">
+
+        <img src="images/pfuture.png"
+             alt="迎向充滿希望的未來">
+
+    </section>
+
+    <!-- 全站探索進度 -->
+
+    <div id="life-progress"
+         class="life-progress"></div>
+
+    <div class="p7-content">
+
+        <!-- 開場引言 -->
+
+        <section class="future-intro">
+
+            <h1>寫寫未來準備</h1>
+
+            <p>
+                每一棵樹，都帶著一路成長的痕跡，
+                也朝向屬於自己的未來。
+            </p>
+
+            <p>
+                回顧了生命經驗、重要關係與醫療選擇之後，
+                現在，讓我們將心中的期待與價值，
+                化為對未來的準備。
+            </p>
+
+        </section>
+
+        <!-- 主題切換 -->
+
+        <section class="topic-navigation"
+                 id="topicGrid"
+                 aria-label="未來準備探索主題">
+
+            <!-- JS自動產生 -->
+
+        </section>
+
+        <!-- 主要探索區 -->
+
+        <section class="future-layout">
+
+            <!-- 左側探索區 -->
+
+            <section class="future-explore-panel">
+
+                <div class="panel-heading">
+
+                    <h2>探索我的未來準備</h2>
+
+                    <p id="questionNumber">
+                        主題 1 / 5
+                    </p>
+
+                </div>
+
+                <div class="question-box">
+
+                    <div class="question-topic-row">
+
+                        <span id="questionIcon"
+                              class="question-icon"
+                              aria-hidden="true"></span>
+
+                        <span id="questionTopic"
+                              class="question-topic"></span>
+
+                    </div>
+
+                    <h3 id="questionTitle"></h3>
+
+                    <p id="questionDescription"></p>
+
+                </div>
+
+                <!-- 醫療委任代理人專屬欄位 -->
+
+                <div id="proxyArea"
+                     class="proxy-area"
+                     hidden>
+
+                    <!-- 帶入前面關係頁紀錄 -->
+
+                    <div id="relationshipRecall"
+                         class="relationship-recall"
+                         hidden>
+
+                        <h3>回望我的重要關係</h3>
+
+                        <div id="relationshipPeople"
+                             class="relationship-people"></div>
+
+                    </div>
+
+                    <!-- 影響決策的人 -->
+
+                    <div class="input-group">
+
+                        <label for="decisionInfluences">
+
+                            誰可能影響你的醫療決策？
+
+                        </label>
+
+                        <input type="text"
+                               id="decisionInfluences"
+                               maxlength="300"
+                               placeholder="例如：伴侶、孩子、朋友、信仰團體">
+
+                    </div>
+
+                    <!-- 希望委任的人 -->
+
+                    <div class="input-group">
+
+                        <label for="proxyCandidate">
+
+                            你會考慮由誰協助表達醫療意願？
+
+                        </label>
+
+                        <input type="text"
+                               id="proxyCandidate"
+                               maxlength="300"
+                               placeholder="可填寫關係、暱稱，或目前還不確定">
+
+                    </div>
+
+                    <h3 class="proxy-values-title">
+
+                        你希望這個人具備哪些特質？
+
+                    </h3>
+
+                </div>
+
+                <!-- 各主題複選選項 -->
+
+                <div id="optionGrid"
+                     class="option-grid"
+                     role="group"
+                     aria-label="目前主題的選項"></div>
+
+                <!-- 自由書寫 -->
+
+                <div class="note-section">
+
+                    <label for="futureNote">
+
+                        我還有一些想法……
+
+                        <span>（選填）</span>
+
+                    </label>
+
+                    <textarea id="futureNote"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="寫下你目前的想法與心願……"></textarea>
+
+                </div>
+
+                <!-- 代理人小提醒 -->
+
+                <p id="proxyReminder"
+                   class="proxy-reminder"
+                   hidden>
+
+                    這裡是個人想法的探索與紀錄，
+                    並不代表已正式指定醫療委任代理人。
+
+                </p>
+
+                <!-- 前後題切換 -->
+
+                <div class="question-navigation">
+
+                    <button type="button"
+                            id="previousQuestionBtn"
+                            class="life-button secondary">
+
+                        ← 上一個主題
+
+                    </button>
+
+                    <button type="button"
+                            id="nextQuestionBtn"
+                            class="life-button">
+
+                        下一個主題 →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- 右側即時結果 -->
+
+            <section class="future-result-panel"
+                     id="futureResult"
+                     tabindex="-1">
+
+                <div class="panel-heading">
+
+                    <h2>我的未來準備手冊</h2>
+
+                    <p>
+                        將此刻的想法，收藏成未來的準備。
+                    </p>
+
+                </div>
+
+                <!-- 本頁填寫進度 -->
+
+                <div class="future-progress-box">
+
+                    <div class="future-progress-label">
+
+                        <span>已留下想法的主題</span>
+
+                        <span id="futureProgressText">
+                            0 / 5
+                        </span>
+
+                    </div>
+
+                    <div class="future-progress-track"
+                         id="futureProgressTrack"
+                         role="progressbar"
+                         aria-label="已留下想法的主題"
+                         aria-valuemin="0"
+                         aria-valuemax="5"
+                         aria-valuenow="0">
+
+                        <div id="futureProgressFill"
+                             class="future-progress-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- 即時個人結果 -->
+
+                <div id="futureSummary"
+                     class="future-summary"></div>
+
+                <!-- 儲存和清除 -->
+
+                <div class="result-buttons">
+
+                    <button type="button"
+                            id="clearAllBtn"
+                            class="life-button secondary">
+
+                        重新填寫
+
+                    </button>
+
+                    <button type="button"
+                            id="saveBtn"
+                            class="life-button">
+
+                        暫存紀錄
+
+                    </button>
+
+                </div>
+
+                <div id="saveStatus"
+                     class="save-status"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </section>
+
+        </section>
+
+        <!-- 上一站／下一站 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p6.html"
+                   id="previousPageBtn"
+                   class="life-button secondary">
+
+                    ← 上一站｜聽聽生命故事
+
+                </a>
+
+                <a href="p9.html"
+                   id="nextPageBtn"
+                   class="life-button">
+
+                    下一站｜望望生命大樹 →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+
+</footer>
+
+</body>
+</html>

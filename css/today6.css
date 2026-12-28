@@ -1,0 +1,999 @@
+/* ========================================
+   P6｜聽聽生命故事
+
+   Header、NAV、Footer
+   由 common.css 統一管理
+======================================== */
+
+.p6-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
+
+.p6-page [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   Hero 主視覺
+======================================== */
+
+.hero-tree {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   全站探索進度
+======================================== */
+
+.p6-page .life-progress {
+    width: 96%;
+    max-width: none;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+/* 全頁內容 */
+
+.p6-content {
+    width: 96%;
+    max-width: none;
+    margin: 18px auto 25px;
+}
+
+/* 共用區塊 */
+
+.story-intro,
+.quiz-section,
+.story-wall,
+.story-form-panel {
+    min-width: 0;
+    background: rgba(254, 250, 224, 0.92);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 22px;
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+/* ========================================
+   生命故事引言
+======================================== */
+
+.story-intro {
+    margin-bottom: 18px;
+    padding: 22px 30px;
+    text-align: center;
+}
+
+.story-intro h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.story-intro p {
+    max-width: 1150px;
+    margin: 6px auto;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: 0;
+}
+
+/* ========================================
+   生命樹測驗
+======================================== */
+
+.quiz-section {
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.quiz-heading {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.quiz-heading h2 {
+    font-size: 30px;
+    line-height: 1.45;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.quiz-heading p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 6px auto;
+}
+
+.quiz-heading .quiz-note {
+    font-size: 15px;
+    color: #65764c;
+}
+
+/* 測驗內容 */
+
+.quiz-area {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 30px;
+
+    background: #fffdf1;
+    border: 1px solid rgba(108, 88, 76, 0.12);
+    border-radius: 20px;
+}
+
+/* 六題進度條 */
+
+.quiz-progress {
+    margin-bottom: 24px;
+}
+
+.quiz-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.quiz-track {
+    width: 100%;
+    height: 8px;
+    background: #e6e3d3;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.quiz-fill {
+    height: 100%;
+    width: 0;
+    background: #87986a;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+/* 測驗主題 */
+
+.quiz-topic {
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #65764c;
+}
+
+/* 題目 */
+
+.quiz-question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.quiz-number {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #87986a;
+    color: white;
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.quiz-question-header h3 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.65;
+    font-weight: 700;
+}
+
+/* 作答選項 */
+
+.quiz-options {
+    display: grid;
+    gap: 11px;
+}
+
+.quiz-option {
+    width: 100%;
+    min-height: 60px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 13px 18px;
+
+    border: 1px solid #d9d1bb;
+    border-radius: 14px;
+
+    background: #f8f4e5;
+    color: #6c584c;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.quiz-option:hover {
+    background: #edf0df;
+    border-color: #a3b28b;
+}
+
+/* 選項字母 */
+
+.option-letter {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #c5bea6;
+    border-radius: 50%;
+
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* 已選擇 */
+
+.quiz-option.selected {
+    background: #e3ead5;
+    border-color: #718956;
+    box-shadow: inset 0 0 0 1px #718956;
+}
+
+.quiz-option.selected .option-letter {
+    background: #718956;
+    border-color: #718956;
+    color: white;
+}
+
+/* ========================================
+   測驗操作按鈕
+======================================== */
+
+.quiz-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.quiz-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 44px;
+    padding: 12px 24px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border: 1px solid #79895e;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.quiz-btn:hover {
+    background: #65764c;
+}
+
+.quiz-btn.secondary {
+    background: transparent;
+    color: #6c584c;
+    border: 1px solid #c5b79e;
+}
+
+.quiz-btn.secondary:hover {
+    background: #eee8d8;
+}
+
+.quiz-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   生命樹測驗結果
+======================================== */
+
+.quiz-result {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr)
+                           minmax(0, 1.4fr);
+
+    gap: 34px;
+    align-items: center;
+
+    max-width: 1100px;
+    margin: 0 auto;
+
+    padding: 28px;
+
+    background: #faf8ed;
+    border: 1px solid #dcdcca;
+    border-radius: 22px;
+
+    animation: resultFade 0.45s ease;
+}
+
+@keyframes resultFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 結果圖片 */
+
+.result-image {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.result-image img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 310px;
+    object-fit: contain;
+}
+
+/* 結果文字 */
+
+.result-caption {
+    font-size: 16px;
+    color: #887768;
+    margin: 0 0 6px;
+}
+
+.result-description h2 {
+    color: #65764c;
+    font-size: 40px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.result-description h3 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+
+#resultMessage {
+    font-size: 17px;
+    line-height: 1.85;
+    white-space: pre-line;
+    margin: 0 0 15px;
+}
+
+/* 九宮格流動性提醒 */
+
+.result-note {
+    margin: 14px 0;
+    padding: 13px 16px;
+
+    border-radius: 14px;
+    background: #e9eddf;
+
+    color: #65764c;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.result-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ========================================
+   生命故事與反思區
+======================================== */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr)
+                           minmax(0, 1fr);
+
+    align-items: stretch;
+    gap: 18px;
+}
+
+.story-wall,
+.story-form-panel {
+    padding: 26px;
+    width: 100%;
+}
+
+.story-wall {
+    scroll-margin-top: 120px;
+}
+
+.wall-top,
+.form-heading {
+    margin-bottom: 20px;
+}
+
+.wall-top h2,
+.form-heading h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.45;
+}
+
+.wall-top p,
+.form-heading p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.wall-top .wall-hint {
+    font-size: 14px;
+    color: #65764c;
+    margin-top: 10px;
+}
+
+/* ========================================
+   故事卡片
+======================================== */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.story-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px;
+
+    background: #fffdf2;
+    border: 1px solid rgba(108, 88, 76, 0.12);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.07);
+}
+
+.story-card:nth-child(4n + 2) {
+    background: #f4f1df;
+}
+
+.story-card:nth-child(4n + 3) {
+    background: #eef0e3;
+}
+
+.story-card:nth-child(4n + 4) {
+    background: #f7ede3;
+}
+
+.story-card.liked {
+    border-color: #87986a;
+    box-shadow: 0 0 0 1px #87986a;
+}
+
+.story-reason {
+    display: inline-block;
+    align-self: flex-start;
+
+    padding: 7px 12px;
+    margin-bottom: 12px;
+
+    border-radius: 12px;
+    background: rgba(169, 132, 103, 0.16);
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.story-text {
+    flex: 1;
+    margin-bottom: 15px;
+    font-size: 17px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.story-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(108, 88, 76, 0.13);
+    color: #887768;
+    font-size: 14px;
+}
+
+/* 愛心按鈕 */
+
+.like-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 12px;
+
+    background: transparent;
+    color: #6c584c;
+
+    border: 1px solid #c5bda7;
+    border-radius: 24px;
+
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.like-btn .heart {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.like-btn:hover {
+    background: #edf0e2;
+}
+
+.like-btn[aria-pressed="true"] {
+    background: #e3ead5;
+    border-color: #87986a;
+    color: #526b3c;
+    font-weight: 700;
+}
+
+.like-btn[aria-pressed="true"] .heart {
+    color: #a86d65;
+}
+
+.wall-bottom {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #887768;
+}
+
+/* ========================================
+   個人反思欄位
+======================================== */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    background: #fffdf2;
+    border: 1px solid rgba(108, 88, 76, 0.25);
+    border-radius: 12px;
+
+    color: #6c584c;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.input-group textarea {
+    display: block;
+    min-height: 100px;
+    resize: vertical;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    outline: 2px solid #a3b28b;
+    border-color: #87986a;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #a19486;
+}
+
+.character-count {
+    margin-top: 5px;
+    text-align: right;
+    font-size: 12px;
+    color: #887768;
+}
+
+/* ========================================
+   公開分享意願
+======================================== */
+
+.consent-group {
+    min-width: 0;
+    margin: 20px 0;
+    padding: 16px;
+
+    border: 1px solid rgba(108, 88, 76, 0.2);
+    border-radius: 15px;
+}
+
+.consent-group legend {
+    padding: 0 7px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.consent-notice {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 14px;
+}
+
+.consent-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 12px;
+    margin-bottom: 10px;
+
+    background: #fffdf2;
+    border: 1px solid rgba(108, 88, 76, 0.14);
+    border-radius: 12px;
+
+    font-size: 14px;
+    line-height: 1.65;
+    cursor: pointer;
+}
+
+.consent-option input {
+    flex: 0 0 auto;
+    margin-top: 5px;
+    accent-color: #65764c;
+}
+
+.consent-option:has(input:checked) {
+    background: #e9eddf;
+    border-color: #87986a;
+}
+
+.consent-reminder {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #887768;
+}
+
+/* ========================================
+   儲存按鈕
+======================================== */
+
+.form-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-buttons .life-button {
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.save-status {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #65764c;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.save-status:empty {
+    display: none;
+}
+
+.save-status.is-error {
+    color: #994c46;
+}
+
+/* ========================================
+   上一站／下一站
+======================================== */
+
+.journey-actions {
+    padding: 24px 0 10px;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.journey-buttons .life-button {
+    min-width: 240px;
+    text-align: center;
+}
+
+/* 鍵盤操作 */
+
+.quiz-option:focus-visible,
+.quiz-btn:focus-visible,
+.like-btn:focus-visible {
+    outline: 3px solid #65764c;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .hero-tree img {
+        height: 280px;
+    }
+
+    .story-layout {
+        grid-template-columns: minmax(0, 1.25fr)
+                               minmax(0, 1fr);
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-wall,
+    .story-form-panel {
+        padding: 20px;
+    }
+
+    .quiz-result {
+        gap: 22px;
+        padding: 24px;
+    }
+
+    .result-image img {
+        height: 260px;
+    }
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .hero-tree img {
+        height: 190px;
+    }
+
+    .p6-page .life-progress {
+        width: 96%;
+        margin-top: 12px;
+        padding: 12px 16px;
+    }
+
+    .p6-content {
+        width: 96%;
+        margin-top: 14px;
+    }
+
+    .story-intro,
+    .quiz-section,
+    .story-wall,
+    .story-form-panel {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .story-intro h1 {
+        font-size: 25px;
+    }
+
+    .story-intro p {
+        font-size: 15px;
+    }
+
+    .quiz-heading h2 {
+        font-size: 24px;
+    }
+
+    .quiz-heading p {
+        font-size: 15px;
+    }
+
+    .quiz-area {
+        padding: 20px 14px;
+        border-radius: 16px;
+    }
+
+    .quiz-question-header {
+        gap: 10px;
+    }
+
+    .quiz-question-header h3 {
+        font-size: 19px;
+    }
+
+    .quiz-number {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .quiz-option {
+        min-height: 58px;
+        font-size: 15px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .quiz-btn {
+        font-size: 14px;
+        padding: 11px 16px;
+    }
+
+    .quiz-result {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .result-image img {
+        width: 100%;
+        max-width: 220px;
+        height: 210px;
+    }
+
+    .result-caption,
+    .result-description h2,
+    .result-description h3 {
+        text-align: center;
+    }
+
+    .result-description h2 {
+        font-size: 32px;
+    }
+
+    .result-description h3 {
+        font-size: 21px;
+    }
+
+    #resultMessage {
+        font-size: 16px;
+    }
+
+    .result-buttons {
+        justify-content: center;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wall-top h2,
+    .form-heading h2 {
+        font-size: 23px;
+    }
+
+    .story-text {
+        font-size: 16px;
+    }
+
+    .journey-buttons {
+        gap: 12px;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .form-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .result-buttons {
+        flex-direction: column;
+    }
+
+    .result-buttons .quiz-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quiz-result {
+        animation: none;
+    }
+
+    .quiz-fill,
+    .quiz-option,
+    .quiz-btn {
+        transition: none;
+    }
+}

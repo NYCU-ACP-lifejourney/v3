@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="探索自己的生命樹狀態，聆聽他人的生命故事。">
+
+    <title>聽聽生命故事｜生命旅程中的決策輔助網</title>
+
+    <!-- 全站共用CSS -->
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today6.css" rel="stylesheet">
+
+    <!-- 全站共用JS -->
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today6.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- Header / NAV -->
+
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo"
+             src="images/TLOGO.png"
+             alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">
+        &#9776;
+    </label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p6-page">
+
+    <!-- Hero主視覺 -->
+
+    <section class="hero-tree">
+
+        <img src="images/tstore.png"
+             alt="在生命樹下分享與聆聽生命故事">
+
+    </section>
+
+    <!-- 全站探索進度 -->
+
+    <div id="life-progress"
+         class="life-progress"></div>
+
+    <div class="p6-content">
+
+        <!-- 生命故事引言 -->
+
+        <section class="story-intro">
+
+            <h1>聽聽生命故事</h1>
+
+            <p>
+                在生命樹下，每個人都有自己的故事。
+                有人分享一路走來的經歷，
+                有人靜靜聆聽，也有人從中看見自己的生命。
+            </p>
+
+            <p>
+                每個人開始思考預立醫療的原因都不一樣。
+                在聆聽他人的故事之前，
+                讓我們先看看此刻的自己。
+            </p>
+
+        </section>
+
+        <!-- ========================================
+             生命樹探索測驗
+        ========================================= -->
+
+        <section class="quiz-section">
+
+            <div class="quiz-heading">
+
+                <h2>此刻的你，是什麼樣的生命樹？</h2>
+
+                <p>
+                    如果現在有人邀請你談談未來的生命與醫療照護準備，
+                    你會有什麼樣的感受呢？
+                </p>
+
+                <p class="quiz-note">
+                    沒有標準答案，請選擇最接近自己目前狀態的選項。
+                </p>
+
+            </div>
+
+            <!-- 測驗區 -->
+
+            <div id="quizArea" class="quiz-area">
+
+                <!-- 六題進度 -->
+
+                <div class="quiz-progress">
+
+                    <div class="quiz-progress-label">
+
+                        <span>生命樹探索進度</span>
+
+                        <span id="quizProgressText">
+                            0 / 6
+                        </span>
+
+                    </div>
+
+                    <div class="quiz-track">
+
+                        <div id="quizProgressFill"
+                             class="quiz-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- 維度主題 -->
+
+                <div id="quizTopic"
+                     class="quiz-topic"></div>
+
+                <!-- 題目 -->
+
+                <div class="quiz-question-header">
+
+                    <span id="questionNumber"
+                          class="quiz-number"></span>
+
+                    <h3 id="questionText"></h3>
+
+                </div>
+
+                <!-- 選項由JS產生 -->
+
+                <div id="quizOptions"
+                     class="quiz-options"
+                     role="group"
+                     aria-labelledby="questionText"></div>
+
+                <!-- 測驗操作 -->
+
+                <div class="quiz-buttons">
+
+                    <button type="button"
+                            id="prevQuestionBtn"
+                            class="quiz-btn secondary">
+
+                        ← 上一題
+
+                    </button>
+
+                    <button type="button"
+                            id="nextQuestionBtn"
+                            class="quiz-btn">
+
+                        下一題 →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- 測驗結果 -->
+
+            <div id="quizResult"
+                 class="quiz-result"
+                 tabindex="-1"
+                 hidden>
+
+                <div class="result-image">
+
+                    <img id="resultTreeImage"
+                         alt="我的生命樹狀態">
+
+                </div>
+
+                <div class="result-description">
+
+                    <p class="result-caption">
+                        此刻的生命樹
+                    </p>
+
+                    <h2 id="resultStage"></h2>
+
+                    <h3 id="resultSubtitle"></h3>
+
+                    <p id="resultMessage"></p>
+
+                    <div class="result-note">
+
+                        生命樹的狀態並非固定不變，
+                        也沒有好壞之分。
+                        隨著生命經驗、關係與心境的改變，
+                        我們可能在不同的生命狀態之間移動。
+
+                    </div>
+
+                    <div class="result-buttons">
+
+                        <button type="button"
+                                id="restartQuizBtn"
+                                class="quiz-btn secondary">
+
+                            重新探索
+
+                        </button>
+
+                        <a href="#storyWall"
+                           class="quiz-btn">
+
+                            聽聽他人的生命故事 ↓
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="quizSaveStatus"
+                 class="save-status"
+                 role="status"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- ========================================
+             ACP生命故事與個人反思
+        ========================================= -->
+
+        <section class="story-layout">
+
+            <!-- 生命故事牆 -->
+
+            <section class="story-wall"
+                     id="storyWall">
+
+                <div class="wall-top">
+
+                    <h2>ACP 生命故事牆</h2>
+
+                    <p>
+                        每個人都有不同的生命經驗與思考未來的原因。
+                        這些故事中，哪一個最觸動你？
+                    </p>
+
+                    <p class="wall-hint">
+                        點選愛心，記錄與你產生共鳴的生命故事。
+                    </p>
+
+                </div>
+
+                <div id="storyGrid"
+                     class="story-grid"></div>
+
+                <p class="wall-bottom">
+                    為保護個人隱私，研究團隊將依分享同意範圍，
+                    整理及去識別化後，不定期更新生命故事。
+                </p>
+
+            </section>
+
+            <!-- 個人反思紀錄 -->
+
+            <section class="story-form-panel">
+
+                <div class="form-heading">
+
+                    <h2>為未來留下的一句話</h2>
+
+                    <p>
+                        聽見他人的故事，也聽聽自己的聲音。
+                    </p>
+
+                </div>
+
+                <form id="lifeStoryForm">
+
+                    <!-- 暱稱 -->
+
+                    <div class="input-group">
+
+                        <label for="storyNickname">
+                            你的暱稱（選填）
+                        </label>
+
+                        <input type="text"
+                               id="storyNickname"
+                               maxlength="30"
+                               autocomplete="off"
+                               placeholder="例如：小樹、旅人">
+
+                    </div>
+
+                    <!-- 最觸動的故事 -->
+
+                    <div class="input-group">
+
+                        <label for="storyResonance">
+                            故事中，什麼最觸動你？
+                        </label>
+
+                        <textarea id="storyResonance"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="哪一句話或哪一段經歷，讓你想起自己的生命故事？"></textarea>
+
+                    </div>
+
+                    <!-- 思索預立醫療的原因 -->
+
+                    <div class="input-group">
+
+                        <label for="storyReason">
+                            我願意思索預立醫療的原因
+                        </label>
+
+                        <textarea id="storyReason"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="是什麼樣的生命經驗，讓你開始思考未來的醫療與照護選擇？"></textarea>
+
+                        <div class="character-count">
+
+                            <span id="reasonCount">0</span>
+                            / 1000
+
+                        </div>
+
+                    </div>
+
+                    <!-- 留給自己的一句話 -->
+
+                    <div class="input-group">
+
+                        <label for="storyReflection">
+                            聽完故事，為自己留下一句話
+                        </label>
+
+                        <textarea id="storyReflection"
+                                  rows="5"
+                                  maxlength="1500"
+                                  placeholder="此刻的你，想為未來的自己留下什麼話呢？"></textarea>
+
+                        <div class="character-count">
+
+                            <span id="reflectionCount">0</span>
+                            / 1500
+
+                        </div>
+
+                    </div>
+
+                    <!-- 公開分享意願 -->
+
+                    <fieldset class="consent-group">
+
+                        <legend>
+                            是否願意公開分享自己的生命故事？
+                        </legend>
+
+                        <p class="consent-notice">
+                            你的內容不會立即公開。
+                            若你於旅程結束後，自願提供個人紀錄予研究團隊，
+                            並同意公開分享，研究團隊才會進行整理及去識別化處理。
+                        </p>
+
+                        <label class="consent-option">
+
+                            <input type="radio"
+                                   name="shareConsent"
+                                   value="yes">
+
+                            <span>
+                                我願意，並同意研究團隊將我的預立醫療思索原因
+                                及留給自己的一句話，去識別化後分享於生命故事牆。
+                            </span>
+
+                        </label>
+
+                        <label class="consent-option">
+
+                            <input type="radio"
+                                   name="shareConsent"
+                                   value="no">
+
+                            <span>
+                                我不願意公開分享上述生命故事。
+                            </span>
+
+                        </label>
+
+                        <p class="consent-reminder">
+                            是否同意公開分享，皆不影響你的任何權益。
+                            未選擇者不視為同意公開。
+                        </p>
+
+                    </fieldset>
+
+                    <div class="form-buttons">
+
+                        <button type="button"
+                                id="clearStoryBtn"
+                                class="life-button secondary">
+
+                            清除反思紀錄
+
+                        </button>
+
+                        <button type="submit"
+                                class="life-button">
+
+                            暫存我的生命故事
+
+                        </button>
+
+                    </div>
+
+                    <div id="storySaveStatus"
+                         class="save-status"
+                         role="status"
+                         aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+        <!-- 上一站／下一站 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p4.html"
+                   class="life-button secondary"
+                   id="previousStoryBtn">
+
+                    ← 上一站｜聊聊重要關係
+
+                </a>
+
+                <a href="p7.html"
+                   class="life-button"
+                   id="nextStoryBtn">
+
+                    下一站｜寫寫未來準備 →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+
+</footer>
+
+</body>
+</html>

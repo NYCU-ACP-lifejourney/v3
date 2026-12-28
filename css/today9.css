@@ -1,0 +1,367 @@
+/* ========================================
+   P9｜望望生命大樹
+
+   Header / NAV / Footer
+   由 common.css 統一管理
+======================================== */
+
+.p9-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
+
+/* ========================================
+   Hero主視覺
+======================================== */
+
+.hero-tree {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   全站探索進度
+======================================== */
+
+.p9-page .life-progress {
+    width: 96%;
+    max-width: none;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+/* 主要內容 */
+
+.p9-content {
+    width: 96%;
+    max-width: none;
+    margin: 18px auto 25px;
+}
+
+/* 共用內容區塊 */
+
+.handbook-section,
+.research-section,
+.privacy-section {
+    width: 100%;
+    margin-bottom: 18px;
+    background: rgba(254, 250, 224, 0.92);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 22px;
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+/* ========================================
+   PDF手冊操作區
+======================================== */
+
+.handbook-section {
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.handbook-section h1 {
+    font-size: 30px;
+    line-height: 1.45;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.handbook-section > p {
+    max-width: 1000px;
+    margin: 8px auto;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.handbook-actions {
+    width: 100%;
+    max-width: 620px;
+    margin: 22px auto 0;
+}
+
+.handbook-actions .generate-button {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 30px;
+}
+
+.pdf-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.pdf-action-row .life-button {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.handbook-actions button:disabled {
+    opacity: 0.43;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.save-status {
+    max-width: 850px;
+    margin: 14px auto 0;
+    color: #65764c;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.save-status:empty {
+    display: none;
+}
+
+.save-status.is-error {
+    color: #994c46;
+}
+
+.handbook-section .share-note {
+    margin-top: 16px;
+    color: #887768;
+    font-size: 14px;
+}
+
+/* ========================================
+   SurveyCake後測
+======================================== */
+
+.research-section {
+    padding: 26px 24px;
+    text-align: center;
+}
+
+.research-section h2 {
+    font-size: 27px;
+    line-height: 1.45;
+    margin: 0 0 12px;
+}
+
+.research-section > p {
+    max-width: 1000px;
+    margin: 0 auto 18px;
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.surveycake-box {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid rgba(108, 88, 76, 0.12);
+}
+
+.surveycake-box iframe {
+    display: block;
+    width: 100%;
+    height: 850px;
+    border: 0;
+}
+
+.research-section small {
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #887768;
+    line-height: 1.7;
+}
+
+/* ========================================
+   個人資料管理
+======================================== */
+
+.privacy-section {
+    padding: 16px 22px;
+}
+
+.privacy-section summary {
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.privacy-content {
+    margin-top: 16px;
+}
+
+.privacy-content p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.privacy-content small {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #887768;
+}
+
+.clear-all-button {
+    padding: 12px 20px;
+    background: #a98467;
+    color: white;
+    border: 0;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.clear-all-button:hover {
+    background: #8b5e3c;
+}
+
+#privacyStatus {
+    margin-top: 10px;
+    color: #65764c;
+    font-size: 14px;
+}
+
+#privacyStatus:empty {
+    display: none;
+}
+
+/* ========================================
+   頁面導覽
+======================================== */
+
+.journey-actions {
+    padding: 10px 0 15px;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.journey-buttons .life-button {
+    min-width: 240px;
+    text-align: center;
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .hero-tree img {
+        height: 280px;
+    }
+
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .hero-tree img {
+        height: 190px;
+    }
+
+    .p9-page .life-progress {
+        width: 96%;
+        margin-top: 12px;
+        padding: 12px 16px;
+    }
+
+    .p9-content {
+        width: 96%;
+        margin-top: 14px;
+    }
+
+    .handbook-section,
+    .research-section,
+    .privacy-section {
+        border-radius: 18px;
+    }
+
+    .handbook-section,
+    .research-section {
+        padding: 22px 16px;
+    }
+
+    .handbook-section h1 {
+        font-size: 25px;
+    }
+
+    .research-section h2 {
+        font-size: 23px;
+    }
+
+    .handbook-section > p,
+    .research-section > p {
+        font-size: 15px;
+    }
+
+    .handbook-actions .generate-button {
+        font-size: 17px;
+    }
+
+    .pdf-action-row .life-button {
+        font-size: 14px;
+        padding: 12px 8px;
+    }
+
+    .surveycake-box iframe {
+        height: 850px;
+    }
+
+    .journey-buttons {
+        gap: 12px;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .pdf-action-row {
+        grid-template-columns: 1fr;
+    }
+
+    .surveycake-box {
+        border-radius: 12px;
+    }
+
+}

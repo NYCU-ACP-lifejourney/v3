@@ -1,0 +1,1204 @@
+/* ========================================
+   P2｜想想醫療選擇・第三版
+   Header、NAV、Footer 由 common.css 管理
+======================================== */
+
+/* 頁面基本設定 */
+
+.p2-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
+
+/* ========================================
+   一、Hero 主視覺
+======================================== */
+
+.p2-page .hero-tree {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.p2-page .hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ========================================
+   二、全站探索進度
+======================================== */
+
+.p2-page .life-progress {
+    width: 96%;
+    margin: 14px auto 0;
+    padding: 12px 22px;
+
+    background: rgba(254,250,224,0.86);
+    border: 1px solid rgba(169,132,103,0.16);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108,88,76,0.06);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e0dfce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #87986a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ========================================
+   三、主要內容
+======================================== */
+
+.p2-content {
+    width: 96%;
+    margin: 14px auto 35px;
+}
+
+/* ========================================
+   四、開場引言
+======================================== */
+
+.medical-intro {
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.medical-intro h1 {
+    font-size: 32px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+.medical-intro p {
+    font-size: 18px;
+    line-height: 1.65;
+    margin: 0 0 5px;
+}
+
+.medical-intro strong {
+    color: #65764c;
+    font-weight: 700;
+}
+
+/* ========================================
+   五、共用內容區塊
+======================================== */
+
+.medical-section,
+.challenge-section,
+.rights-section,
+.condition-section,
+.medical-choice-section {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 24px 28px;
+
+    background: #fefae0;
+
+    border: 1px solid rgba(169,132,103,0.18);
+    border-radius: 24px;
+
+    box-shadow: 0 6px 18px rgba(108,88,76,0.08);
+}
+
+.p2-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.p2-content p {
+    line-height: 1.65;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ========================================
+   六、人體與醫療器材
+======================================== */
+
+.medical-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0,35fr)
+        minmax(0,65fr);
+
+    align-items: stretch;
+    gap: 16px;
+}
+
+.body-section,
+.device-section {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: #f4f3e6;
+
+    border: 1px solid #e0ddcb;
+    border-radius: 18px;
+}
+
+/* 左側人體器官圖 */
+
+.body-section {
+    text-align: center;
+}
+
+.body-section h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.body-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.body-image {
+    display: block;
+
+    width: 100%;
+    max-width: 480px;
+
+    height: auto;
+    max-height: 680px;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* ========================================
+   七、醫療器材卡片
+======================================== */
+
+.device-list {
+    display: grid;
+    grid-template-rows: repeat(4,1fr);
+
+    flex: 1;
+    gap: 10px;
+}
+
+.device-card {
+    display: grid;
+    grid-template-columns:
+        minmax(100px,30fr)
+        minmax(0,70fr);
+
+    align-items: center;
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 16px;
+
+    background: #fffdf5;
+    color: #6c584c;
+
+    border: 1px solid #e0d7c5;
+    border-radius: 15px;
+
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.device-card:hover {
+    background: #eef0e1;
+    border-color: #a1ae88;
+}
+
+.device-card img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+.device-text {
+    display: block;
+    min-width: 0;
+}
+
+.organ-label {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #65764c;
+
+    margin-bottom: 3px;
+}
+
+.device-title {
+    display: block;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.device-name {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    margin-bottom: 5px;
+}
+
+.device-description {
+    display: block;
+
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.device-action {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #65764c;
+
+    margin-top: 7px;
+}
+
+/* ========================================
+   八、醫療的幫助及挑戰
+======================================== */
+
+.challenge-section h2 {
+    text-align: center;
+}
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.challenge-card {
+    padding: 18px;
+
+    background: #fffdf0;
+    border-radius: 16px;
+}
+
+.challenge-card h3 {
+    font-size: 20px;
+    color: #65764c;
+    margin-bottom: 8px;
+}
+
+.challenge-card p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ========================================
+   九、認識病人自主權利法
+======================================== */
+
+.rights-section {
+    background: #e9eddf;
+}
+
+.rights-section h2 {
+    color: #65764c;
+}
+
+.rights-section p {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.rights-section p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   十、AD 特定臨床條件
+
+   單欄條列式
+   無數字編號、無額外卡片
+======================================== */
+
+.condition-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.condition-card {
+    position: relative;
+    display: block;
+
+    padding: 0 0 0 24px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 隱藏原本數字編號 */
+
+.condition-number {
+    display: none;
+}
+
+/* 草綠色圓點 */
+
+.condition-card::before {
+    content: "";
+
+    position: absolute;
+    left: 3px;
+    top: 10px;
+
+    width: 9px;
+    height: 9px;
+
+    background: #79895e;
+    border-radius: 50%;
+}
+
+/* 臨床情境標題 */
+
+.condition-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+
+    color: #6c584c;
+
+    margin: 0 0 4px;
+}
+
+/* 臨床情境文字 */
+
+.condition-card p {
+    font-size: 16px;
+    line-height: 1.65;
+
+    margin: 0;
+}
+
+/* 修法說明 */
+
+.condition-card .law-update {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #65764c;
+
+    margin-top: 4px;
+}
+
+/* 法規適用提醒 */
+
+.condition-note {
+    max-width: 1100px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #6c584c;
+
+    margin: 18px auto 0;
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(108,88,76,0.15);
+}
+
+/* ========================================
+   十一、個人醫療選擇
+======================================== */
+
+.medical-choice-section {
+    background: #eef1e3;
+    border-color: rgba(121,137,94,0.25);
+}
+
+.medical-choice-section h2 {
+    color: #65764c;
+}
+
+.choice-intro {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+
+    margin-top: 16px;
+}
+
+/* 個別醫療選擇卡片 */
+
+.choice-card {
+    min-width: 0;
+    padding: 18px;
+
+    background: #fffdf0;
+
+    border: 1px solid #dcdcc6;
+    border-radius: 18px;
+}
+
+.choice-card legend {
+    padding: 0 8px;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #6c584c;
+}
+
+.choice-description {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+/* 醫療選項 */
+
+.choice-options {
+    display: grid;
+    gap: 8px;
+}
+
+.choice-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    background: #f0eadc;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.choice-option:hover {
+    background: #e9eddf;
+}
+
+.choice-option input {
+    flex-shrink: 0;
+
+    margin-top: 4px;
+    accent-color: #79895e;
+}
+
+.choice-option.selected {
+    background: #e2ead4;
+    border-color: #87986a;
+    font-weight: 700;
+}
+
+/* 清除個別選擇 */
+
+.clear-choice-btn {
+    display: block;
+
+    margin: 12px 0 0 auto;
+    padding: 5px 0;
+
+    background: transparent;
+    color: #6c584c;
+
+    border: none;
+
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+/* ========================================
+   十二、個別情境深入選擇
+======================================== */
+
+.scenario-details {
+    margin-top: 20px;
+    padding: 14px 18px;
+
+    background: #fffdf0;
+
+    border: 1px solid #d3dac5;
+    border-radius: 16px;
+}
+
+.scenario-details summary {
+    cursor: pointer;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    color: #65764c;
+}
+
+.scenario-content {
+    margin-top: 14px;
+}
+
+.scenario-content > p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.scenario-content > label {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+/* 情境選擇下拉選單 */
+
+#scenarioSelect {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 600px;
+
+    padding: 12px 14px;
+
+    background: #ffffff;
+    color: #6c584c;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    border: 1px solid #c6cfb5;
+    border-radius: 12px;
+}
+
+/* 已填答情境整理 */
+
+.scenario-recap {
+    font-size: 14px;
+    line-height: 1.65;
+
+    color: #65764c;
+
+    margin-top: 12px;
+}
+
+.scenario-recap ul {
+    padding-left: 22px;
+    margin-top: 6px;
+}
+
+/* 法律效力提醒 */
+
+.choice-note {
+    font-size: 14px;
+    margin: 16px 0 0;
+}
+
+/* 自動暫存提示 */
+
+.save-status {
+    color: #65764c;
+
+    text-align: center;
+    font-size: 14px;
+
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+/* ========================================
+   十三、醫療器材詳細介紹視窗
+======================================== */
+
+.device-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(880px,94vw);
+    max-width: 94vw;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background: #fefae0;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+
+    overflow: auto;
+    font-family: inherit;
+}
+
+.device-dialog::backdrop {
+    background: rgba(50,43,37,0.58);
+}
+
+/* 詳細視窗標題 */
+
+.dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px 24px;
+
+    background: #f7f4e3;
+    border-bottom: 1px solid #ded5c3;
+}
+
+.dialog-category {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #65764c;
+
+    margin-bottom: 5px;
+}
+
+.dialog-header h2 {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+/* 關閉視窗按鈕 */
+
+.dialog-close {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: #e8dfcc;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 50%;
+
+    font: inherit;
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.dialog-close:hover {
+    background: #dcd0b7;
+}
+
+.dialog-content {
+    padding: 20px;
+}
+
+/* ========================================
+   十四、詳細圖片及放大功能
+======================================== */
+
+.dialog-image-area {
+    margin-bottom: 14px;
+
+    background: #fffdf5;
+
+    border: 1px solid #ded5c3;
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+.image-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    background: #e9eddf;
+    color: #65764c;
+
+    font-size: 13px;
+}
+
+/* 圖片放大按鈕 */
+
+.image-toolbar button {
+    padding: 7px 12px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.dialog-image-scroll {
+    max-height: 65vh;
+
+    padding: 12px;
+    overflow: auto;
+}
+
+.dialog-image-scroll img {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+
+    height: auto;
+    max-height: 62vh;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+/* 放大圖片 */
+
+.dialog-image-scroll.zoomed img {
+    width: 160%;
+    max-width: none;
+
+    height: auto;
+    max-height: none;
+
+    margin: 0;
+}
+
+/* ========================================
+   十五、詳細衛教內容
+======================================== */
+
+.dialog-info {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+}
+
+.dialog-info h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.dialog-info p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* 醫療的幫助 */
+
+.benefit-info {
+    background: #e9eddf;
+    border-left: 5px solid #87986a;
+}
+
+/* 醫療的挑戰 */
+
+.challenge-info {
+    background: #f2eadc;
+    border-left: 5px solid #a98467;
+}
+
+.dialog-reminder {
+    margin: 12px 0;
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: center;
+
+    padding-top: 6px;
+}
+
+/* ========================================
+   十六、鍵盤操作
+======================================== */
+
+.p2-page button:focus-visible,
+.p2-page input:focus-visible,
+.p2-page select:focus-visible,
+.p2-page summary:focus-visible,
+.p2-page a:focus-visible,
+.device-dialog button:focus-visible {
+    outline: 2px solid #65764c;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   十七、上一站與下一站
+======================================== */
+
+.journey-actions {
+    padding: 12px 0 18px;
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+.journey-buttons .life-button {
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.journey-buttons .secondary {
+    background: #e2ddca;
+    color: #6c584c;
+}
+
+/* ========================================
+   十八、平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .p2-page .hero-tree img {
+        height: 280px;
+    }
+
+    .medical-layout {
+        grid-template-columns:
+            minmax(0,32fr)
+            minmax(0,68fr);
+    }
+
+    .device-card img {
+        height: 110px;
+    }
+
+    .device-title {
+        font-size: 18px;
+    }
+
+}
+
+/* ========================================
+   十九、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    /* Hero */
+
+    .p2-page .hero-tree img {
+        height: 190px;
+    }
+
+    /* 探索進度 */
+
+    .p2-page .life-progress {
+        margin-top: 10px;
+        padding: 10px 14px;
+
+        border-radius: 14px;
+    }
+
+    .progress-label {
+        font-size: 13px;
+    }
+
+    .p2-content {
+        margin-top: 10px;
+    }
+
+    /* 開場引言 */
+
+    .medical-intro {
+        padding: 20px 12px;
+        margin-bottom: 10px;
+    }
+
+    .medical-intro h1 {
+        font-size: 25px;
+    }
+
+    .medical-intro p {
+        font-size: 16px;
+    }
+
+    /* 共用區塊 */
+
+    .medical-section,
+    .challenge-section,
+    .rights-section,
+    .condition-section,
+    .medical-choice-section {
+        padding: 18px 14px;
+
+        border-radius: 20px;
+        margin-bottom: 16px;
+    }
+
+    .p2-content h2 {
+        font-size: 22px;
+    }
+
+    .section-heading p {
+        font-size: 14px;
+    }
+
+    /* 人體與醫療器材 */
+
+    .medical-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .body-image {
+        max-width: 360px;
+        max-height: 420px;
+    }
+
+    .device-list {
+        grid-template-rows: none;
+    }
+
+    .body-section,
+    .device-section {
+        padding: 12px;
+    }
+
+    .device-card {
+        grid-template-columns:
+            minmax(80px,28fr)
+            minmax(0,72fr);
+
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .device-card img {
+        height: 105px;
+    }
+
+    .device-name {
+        font-size: 15px;
+    }
+
+    .device-description {
+        font-size: 14px;
+    }
+
+    /* 醫療的效益與挑戰 */
+
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .challenge-card {
+        padding: 15px;
+    }
+
+    .challenge-card p,
+    .rights-section p {
+        font-size: 15px;
+    }
+
+    /* AD 臨床條件 */
+
+    .condition-grid {
+        gap: 12px;
+    }
+
+    .condition-card {
+        padding: 0 0 0 18px;
+    }
+
+    .condition-card::before {
+        left: 0;
+        top: 9px;
+
+        width: 7px;
+        height: 7px;
+    }
+
+    .condition-card h3 {
+        font-size: 17px;
+    }
+
+    .condition-card p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .condition-card .law-update {
+        font-size: 13px;
+    }
+
+    /* 醫療選擇 */
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .choice-intro {
+        font-size: 15px;
+    }
+
+    .choice-card {
+        padding: 14px;
+    }
+
+    .choice-card legend {
+        font-size: 19px;
+    }
+
+    .choice-option {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    /* 情境深入選擇 */
+
+    .scenario-details {
+        padding: 14px;
+    }
+
+    .scenario-details summary {
+        font-size: 16px;
+    }
+
+    /* 詳細醫療視窗 */
+
+    .dialog-header {
+        padding: 14px 16px;
+    }
+
+    .dialog-header h2 {
+        font-size: 20px;
+    }
+
+    .dialog-content {
+        padding: 14px;
+    }
+
+    /* 上一站與下一站 */
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
+
+/* ========================================
+   二十、減少不必要的動畫
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .device-card,
+    .choice-option,
+    .progress-fill {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,875 @@
+/* ========================================
+   P4｜聊聊重要關係・第三版
+======================================== */
+
+.p4-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
+
+.p4-page [hidden] {
+    display: none !important;
+}
+
+/* 主視覺 */
+
+.p4-page .hero-tree {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.p4-page .hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* 探索進度 */
+
+.p4-page .life-progress {
+    width: 96%;
+    margin: 14px auto 0;
+    padding: 12px 22px;
+
+    background: rgba(254,250,224,0.86);
+    border: 1px solid rgba(169,132,103,0.16);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108,88,76,0.06);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e0dfce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #87986a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* 主要內容 */
+
+.p4-content {
+    width: 96%;
+    margin: 14px auto 35px;
+}
+
+/* 開場引言 */
+
+.relationship-intro {
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.relationship-intro h1 {
+    font-size: 32px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+.relationship-intro p {
+    font-size: 18px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.relationship-intro .intro-ending {
+    color: #65764c;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* 左右等高版面 */
+
+.relationship-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr);
+
+    align-items: stretch;
+    gap: 20px;
+}
+
+.explore-panel,
+.relationship-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: #fefae0;
+
+    border: 1px solid rgba(169,132,103,0.18);
+    border-radius: 24px;
+
+    box-shadow: 0 6px 18px rgba(108,88,76,0.08);
+}
+
+.explore-panel h2,
+.relationship-panel h2 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+
+/* 題目進度 */
+
+.question-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+    font-size: 13px;
+    color: #65764c;
+
+    margin-bottom: 12px;
+}
+
+.question-steps {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px;
+
+    margin-bottom: 14px;
+}
+
+.question-step {
+    padding: 10px 5px;
+
+    background: #e9e3d2;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.question-step.active {
+    background: #79895e;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.question-step.answered:not(.active) {
+    background: #dce6ce;
+    color: #586b42;
+}
+
+/* 目前題目 */
+
+.question-box {
+    padding: 18px;
+    margin-bottom: 18px;
+
+    background: #e9eddf;
+    border-radius: 16px;
+}
+
+.question-box h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.question-box p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* 直接輸入 */
+
+.custom-section {
+    margin-bottom: 18px;
+}
+
+.custom-section label {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.custom-card-area {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 8px;
+}
+
+.custom-card-area input,
+.farewell-note-area textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background: #fffdf0;
+    color: #6c584c;
+
+    border: 1px solid rgba(108,88,76,0.3);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.custom-card-area button {
+    padding: 10px 20px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+/* 固定關係類別 */
+
+.category-section h3,
+.farewell-options h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.category-button {
+    padding: 10px 14px;
+
+    background: #eee6d6;
+    color: #6c584c;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category-button:hover {
+    background: #e2e8d5;
+}
+
+.category-button.active {
+    background: #79895e;
+    color: #ffffff;
+}
+
+/* 目前類別的細項 */
+
+.category-options {
+    padding: 16px;
+
+    background: #fffdf0;
+
+    border: 1px solid rgba(169,132,103,0.18);
+    border-radius: 16px;
+
+    min-height: 120px;
+}
+
+.category-options h4 {
+    font-size: 16px;
+    color: #65764c;
+    margin: 0 0 12px;
+}
+
+.card-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.relation-card {
+    max-width: 100%;
+
+    padding: 9px 14px;
+
+    background: #eee6d6;
+    color: #6c584c;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.relation-card:hover {
+    background: #dfe8cf;
+}
+
+.relation-card.selected {
+    background: #79895e;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 第四題其他安排 */
+
+.farewell-options {
+    margin-top: 18px;
+    padding: 14px;
+
+    background: #f0e6d8;
+    border-radius: 14px;
+}
+
+/* 已選擇的關係 */
+
+.selected-area {
+    margin-top: 16px;
+    padding: 16px;
+
+    background: #e9eddf;
+    border-radius: 16px;
+}
+
+.selected-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.selected-heading h3 {
+    font-size: 18px;
+    color: #65764c;
+    margin: 0;
+}
+
+.selected-heading span {
+    font-size: 13px;
+    color: #65764c;
+}
+
+.selected-people,
+.farewell-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected-chip,
+.farewell-tag {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    background: #fffdf0;
+    color: #6c584c;
+
+    border-radius: 20px;
+    border: 1px solid #d5dac7;
+
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.selected-chip span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.remove-chip {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: #e2e8d5;
+    color: #65764c;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.empty-selection {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #65764c;
+}
+
+/* 告別安排補充 */
+
+.farewell-note-area {
+    margin-top: 18px;
+}
+
+.farewell-note-area label {
+    display: block;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.farewell-note-area label span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.farewell-note-area textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* 題目切換 */
+
+.question-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.p4-page .life-button {
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 25px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.p4-page .life-button.secondary {
+    background: #e4ddcb;
+    color: #6c584c;
+}
+
+.p4-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* 關係圖 */
+
+.relationship-panel h2 {
+    text-align: center;
+}
+
+.circle-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px 14px;
+
+    margin-bottom: 10px;
+}
+
+.circle-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 13px;
+}
+
+.legend-dot {
+    display: inline-block;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+}
+
+.color-one {
+    background: #f0ead2;
+    border: 1px solid #d0c8ad;
+}
+
+.color-two {
+    background: #dce3c4;
+}
+
+.color-three {
+    background: #acbe91;
+}
+
+/* 縮放按鈕 */
+
+.diagram-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.diagram-toolbar button {
+    padding: 6px 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #e7e3d1;
+    color: #6c584c;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.diagram-toolbar span {
+    min-width: 44px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* 關係圖可捲動 */
+
+.circle-scroll {
+    width: 100%;
+    height: 420px;
+
+    overflow: auto;
+
+    background: #fffdf5;
+    border: 1px solid rgba(108,88,76,0.12);
+    border-radius: 16px;
+}
+
+.circle-container {
+    display: grid;
+    place-items: center;
+
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.circle-container svg {
+    display: block;
+    max-width: none;
+    flex-shrink: 0;
+}
+
+.circle-note {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 14px;
+}
+
+/* 完整文字整理 */
+
+.relationship-summary {
+    display: grid;
+    gap: 8px;
+}
+
+.summary-item {
+    padding: 12px 14px;
+
+    background: #fffdf0;
+
+    border-radius: 12px;
+    border-left: 5px solid #87986a;
+}
+
+.summary-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.summary-item p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* 最後告別結果 */
+
+.farewell-result {
+    margin-top: 14px;
+    padding: 16px;
+
+    background: #f0e6d8;
+    border-radius: 16px;
+}
+
+.farewell-result h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.farewell-result-note {
+    margin: 10px 0 0;
+
+    font-size: 15px;
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 結果操作按鈕 */
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.result-buttons button {
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 22px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#clearBtn {
+    background: #e4ddcb;
+    color: #6c584c;
+}
+
+.save-status {
+    min-height: 20px;
+    margin-top: 10px;
+
+    font-size: 13px;
+    text-align: center;
+    color: #65764c;
+}
+
+/* 鍵盤操作 */
+
+.p4-page button:focus-visible,
+.p4-page input:focus-visible,
+.p4-page textarea:focus-visible,
+.p4-page a:focus-visible {
+    outline: 2px solid #79895e;
+    outline-offset: 2px;
+}
+
+/* 前往下一站 */
+
+.journey-actions {
+    padding: 24px 0 10px;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+/* 平板版 */
+
+@media screen and (max-width: 1100px) {
+
+    .p4-page .hero-tree img {
+        height: 280px;
+    }
+
+    .relationship-layout {
+        gap: 14px;
+    }
+
+    .explore-panel,
+    .relationship-panel {
+        padding: 18px;
+    }
+
+    .circle-scroll {
+        height: 380px;
+    }
+
+}
+
+/* 手機版 */
+
+@media screen and (max-width: 900px) {
+
+    .p4-page .hero-tree img {
+        height: 190px;
+    }
+
+    .p4-page .life-progress {
+        padding: 10px 14px;
+        margin-top: 10px;
+        border-radius: 14px;
+    }
+
+    .progress-label {
+        font-size: 13px;
+    }
+
+    .relationship-intro {
+        padding: 20px 12px;
+        margin-bottom: 10px;
+    }
+
+    .relationship-intro h1 {
+        font-size: 25px;
+    }
+
+    .relationship-intro p {
+        font-size: 16px;
+    }
+
+    .relationship-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .explore-panel,
+    .relationship-panel {
+        padding: 18px 14px;
+        border-radius: 20px;
+    }
+
+    .explore-panel h2,
+    .relationship-panel h2 {
+        font-size: 22px;
+    }
+
+    .question-box {
+        padding: 14px;
+    }
+
+    .question-box h3 {
+        font-size: 18px;
+    }
+
+    .category-button {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .relation-card {
+        font-size: 14px;
+    }
+
+    .circle-scroll {
+        height: 350px;
+    }
+
+    .question-navigation {
+        margin-top: 0;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 350px;
+        text-align: center;
+    }
+
+}

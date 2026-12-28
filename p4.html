@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>聊聊重要關係｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today4.css" rel="stylesheet">
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today4.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo" src="images/TLOGO.png" alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p4-page">
+
+    <!-- Hero 主視覺 -->
+
+    <section class="hero-tree">
+
+        <img src="images/people.png"
+             alt="不同生命階段的人們在生命樹下相聚與陪伴">
+
+    </section>
+
+    <!-- 探索進度 -->
+
+    <div id="life-progress" class="life-progress"></div>
+
+    <div class="p4-content">
+
+        <!-- 開場引言 -->
+
+        <section class="relationship-intro">
+
+            <h1>聊聊重要關係</h1>
+
+            <p>
+                人與這個世界的關係，涵蓋天地萬物。<br>
+                有些人、事、物，在生命中有著特別的意義，
+                也在不同的生命時刻陪伴著我們。
+            </p>
+
+            <p class="intro-ending">
+                讓我們一起想一想，那些對您而言重要的關係。
+            </p>
+
+        </section>
+
+        <!-- 主要關係探索區 -->
+
+        <section class="relationship-layout">
+
+            <!-- 左側探索問題 -->
+
+            <section class="explore-panel">
+
+                <h2>探索我的重要關係</h2>
+
+                <div class="question-progress">
+
+                    <span id="questionNumber">
+                        關係探索 1 / 4
+                    </span>
+
+                    <span>
+                        自由複選・不限人數
+                    </span>
+
+                </div>
+
+                <div id="questionSteps"
+                     class="question-steps"
+                     aria-label="關係探索題目導覽"></div>
+
+                <div class="question-box">
+
+                    <h3 id="questionTitle"></h3>
+
+                    <p id="questionDescription"></p>
+
+                </div>
+
+                <!-- 優先提供直接填寫 -->
+
+                <div class="custom-section">
+
+                    <label for="customInput">
+                        直接寫下您想到的重要關係
+                    </label>
+
+                    <div class="custom-card-area">
+
+                        <input type="text"
+                               id="customInput"
+                               maxlength="40"
+                               autocomplete="off"
+                               placeholder="例如：家人、朋友、大自然">
+
+                        <button type="button"
+                                id="addCustomBtn">
+                            新增
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- 分類選擇 -->
+
+                <div class="category-section">
+
+                    <h3>或從以下關係類別選擇</h3>
+
+                    <!-- 所有大類別固定顯示 -->
+
+                    <div id="cardGroups"
+                         class="category-buttons"></div>
+
+                    <!-- 點選類別後顯示細項 -->
+
+                    <div class="category-options">
+
+                        <h4 id="categoryTitle"></h4>
+
+                        <div id="categoryItems"
+                             class="card-bank"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- 第四題專屬安排 -->
+
+                <div id="farewellOptions"
+                     class="farewell-options"
+                     hidden>
+
+                    <h3>其他告別安排</h3>
+
+                    <div id="farewellOptionCards"
+                         class="card-bank"></div>
+
+                </div>
+
+                <!-- 已選擇的關係 -->
+
+                <div class="selected-area">
+
+                    <div class="selected-heading">
+
+                        <h3>這個時刻，我想到了……</h3>
+
+                        <span id="selectedCount">
+                            已選擇 0 項
+                        </span>
+
+                    </div>
+
+                    <div id="selectedPeople"
+                         class="selected-people"></div>
+
+                    <p id="emptySelection"
+                       class="empty-selection">
+                        慢慢思索，您也可以暫時留白。
+                    </p>
+
+                </div>
+
+                <!-- 第五題：告別安排補充 -->
+
+                <div id="farewellNoteArea"
+                     class="farewell-note-area"
+                     hidden>
+
+                    <label for="farewellNote">
+
+                        關於告別安排，我還有一些想法……
+
+                        <span>（選填）</span>
+
+                    </label>
+
+                    <textarea
+                        id="farewellNote"
+                        rows="4"
+                        maxlength="1500"
+                        placeholder="例如：希望如何告別、想留下什麼給家人，或有哪些特別希望被尊重的安排……"></textarea>
+
+                </div>
+
+                <!-- 題目切換 -->
+
+                <div class="question-navigation">
+
+                    <button type="button"
+                            id="previousQuestionBtn"
+                            class="life-button secondary">
+                        ← 上一題
+                    </button>
+
+                    <button type="button"
+                            id="nextQuestionBtn"
+                            class="life-button">
+                        下一題 →
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- 右側關係探索結果 -->
+
+            <section class="relationship-panel"
+                     id="relationshipResult">
+
+                <h2>我的生命關係圖</h2>
+
+                <!-- 圖例 -->
+
+                <div class="circle-legend">
+
+                    <span>
+                        <i class="legend-dot color-one"></i>
+                        重要關係
+                    </span>
+
+                    <span>
+                        <i class="legend-dot color-two"></i>
+                        陪伴與支持
+                    </span>
+
+                    <span>
+                        <i class="legend-dot color-three"></i>
+                        醫療討論與託付
+                    </span>
+
+                </div>
+
+                <!-- 放大縮小 -->
+
+                <div class="diagram-toolbar">
+
+                    <button type="button"
+                            id="zoomOutBtn"
+                            aria-label="縮小關係圖">
+                        −
+                    </button>
+
+                    <span id="zoomLabel">100%</span>
+
+                    <button type="button"
+                            id="zoomInBtn"
+                            aria-label="放大關係圖">
+                        ＋
+                    </button>
+
+                    <button type="button"
+                            id="zoomResetBtn">
+                        還原
+                    </button>
+
+                </div>
+
+                <!-- 三層同心圓 -->
+
+                <div id="circleScroll"
+                     class="circle-scroll"
+                     tabindex="0"
+                     aria-label="生命關係圖，可捲動及放大查看">
+
+                    <div id="circleContainer"
+                         class="circle-container"></div>
+
+                </div>
+
+                <p class="circle-note">
+                    圈層代表不同生命情境，而非感情親疏的排名。
+                </p>
+
+                <!-- 文字整理 -->
+
+                <div id="relationshipSummary"
+                     class="relationship-summary"></div>
+
+                <!-- 最後告別安排 -->
+
+                <div class="farewell-result">
+
+                    <h3>生命最後的告別</h3>
+
+                    <div id="farewellPeople"
+                         class="farewell-people"></div>
+
+                    <p id="farewellResultNote"
+                       class="farewell-result-note"
+                       hidden></p>
+
+                </div>
+
+                <!-- 保存結果 -->
+
+                <div class="result-buttons">
+
+                    <button type="button"
+                            id="clearBtn">
+                        重新選擇
+                    </button>
+
+                    <button type="button"
+                            id="saveResultBtn">
+                        暫存結果
+                    </button>
+
+                    <button type="button"
+                            id="downloadImageBtn">
+                        下載關係圖
+                    </button>
+
+                </div>
+
+                <div id="saveStatus"
+                     class="save-status"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </section>
+
+        </section>
+
+        <!-- 上一站與下一站 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p2.html"
+                   id="previousPageBtn"
+                   class="life-button secondary">
+                    ← 上一站｜想想醫療選擇
+                </a>
+
+                <a href="p6.html"
+                   id="nextPageBtn"
+                   class="life-button">
+                    下一站｜聽聽生命故事 →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+</footer>
+
+</body>
+
+</html>

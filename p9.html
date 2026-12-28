@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>望望生命大樹｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today9.css" rel="stylesheet">
+
+    <!-- PDF套件 -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"
+            defer></script>
+
+    <!-- 全站共用JS -->
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+
+    <!-- P9專屬JS -->
+
+    <script src="js/today9.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo-link">
+
+        <img class="logo"
+             src="images/TLOGO.png"
+             alt="網站Logo">
+
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">
+        &#9776;
+    </label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p9-page">
+
+    <!-- 四季生命大樹 -->
+
+    <section class="hero-tree">
+
+        <img src="images/final.png"
+             alt="四季生命大樹下，人們相聚與休憩">
+
+    </section>
+
+    <!-- 全站探索進度 -->
+
+    <div id="life-progress"
+         class="life-progress"></div>
+
+    <div class="p9-content">
+
+        <!-- ========================================
+             生命探索手冊
+        ========================================= -->
+
+        <section class="handbook-section">
+
+            <h1>帶走我的生命探索手冊</h1>
+
+            <p>
+                將一路走來的經歷、想法與心願，
+                收藏成一份屬於自己的生命紀錄。
+            </p>
+
+            <div class="handbook-actions">
+
+                <button type="button"
+                        id="generatePdfBtn"
+                        class="life-button generate-button">
+
+                    產生我的 PDF 手冊
+
+                </button>
+
+                <div class="pdf-action-row">
+
+                    <button type="button"
+                            id="downloadPdfBtn"
+                            class="life-button secondary"
+                            disabled>
+
+                        下載 PDF
+
+                    </button>
+
+                    <button type="button"
+                            id="sharePdfBtn"
+                            class="life-button secondary"
+                            disabled>
+
+                        分享至 LINE／Email
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="pdfStatus"
+                 class="save-status"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <p class="share-note">
+
+                若裝置不支援直接分享，
+                請先下載 PDF，再自行分享或傳送。
+
+            </p>
+
+        </section>
+
+        <!-- ========================================
+             直接嵌入SurveyCake後測
+        ========================================= -->
+
+        <section class="research-section">
+
+            <h2>分享你的生命探索體驗</h2>
+
+            <p>
+
+                邀請你填寫後測及網站使用回饋，
+                並依個人意願提供生命探索手冊供研究使用。
+
+            </p>
+
+            <div class="surveycake-box">
+
+                <iframe
+                    src="https://www.surveycake.com/s/Qyqo6"
+                    title="生命旅程網站後測與使用回饋"
+                    sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+            <small>
+
+                是否提供研究資料，
+                不影響個人手冊的下載與使用。
+
+            </small>
+
+        </section>
+
+        <!-- ========================================
+             個人資料管理
+        ========================================= -->
+
+        <details class="privacy-section">
+
+            <summary>
+
+                我的個人紀錄管理
+
+            </summary>
+
+            <div class="privacy-content">
+
+                <p>
+
+                    個人探索紀錄暫存於目前使用的瀏覽器。
+                    若使用共用裝置，建議保存手冊後清除紀錄。
+
+                </p>
+
+                <button type="button"
+                        id="clearAllBtn"
+                        class="clear-all-button">
+
+                    清除所有個人探索紀錄
+
+                </button>
+
+                <small>
+
+                    清除後無法復原，
+                    但不影響已下載、分享或上傳的檔案，
+                    也不會刪除已提交至 SurveyCake 的資料。
+
+                </small>
+
+                <p id="privacyStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+        </details>
+
+        <!-- 上一站／延伸資源 -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p7.html"
+                   class="life-button secondary">
+
+                    ← 上一站｜寫寫未來準備
+
+                </a>
+
+                <a href="p8.html"
+                   class="life-button">
+
+                    看看延伸資源 →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+
+</footer>
+
+</body>
+
+</html>
