@@ -113,14 +113,23 @@
 
             </div>
 
-            <div class="score-guide">
+            <!-- 幸福感評分引導 -->
 
-                請以 <strong>0～100 分</strong> 表達您當時的整體生命感受。
+            <div class="score-guide" id="happinessScoreGuide">
+
+                請以 <strong>0～100 分</strong>
+                表達您回想起那段時光時，
+                <strong>當時的整體幸福感受。</strong>
+
+                <br>
+
+                分數代表當時有多幸福，
+                而非事件有多重要或影響有多大。
 
                 <div class="score-labels">
-                    <span>0 分｜低潮</span>
-                    <span>50 分｜平穩</span>
-                    <span>100 分｜幸福</span>
+                    <span>0 分｜非常不幸福</span>
+                    <span>50 分｜感受居中</span>
+                    <span>100 分｜非常幸福</span>
                 </div>
 
             </div>
@@ -150,14 +159,14 @@
             </div>
 
             <p class="canvas-hint">
-                填寫年齡及感受分數後，生命軌跡會自動產生。
+                填寫年齡及幸福感分數後，生命軌跡會自動產生。
                 您也可以直接點擊圖表新增事件，或拖曳圓點調整位置。
             </p>
 
             <div class="canvas-box">
 
                 <canvas id="lifeCanvas"
-                        aria-label="生命軌跡圖，亦可透過上方欄位填寫及編輯">
+                        aria-label="生命軌跡圖：橫軸為年齡，縱軸為整體幸福感受分數（0至100分），亦可透過上方欄位填寫及編輯">
                 </canvas>
 
             </div>
@@ -188,7 +197,7 @@
 
             <p class="future-hint">
                 若想將未來的目標描繪在生命軌跡圖上，
-                也可以新增事件，填入預期年齡及感受分數。
+                也可以新增事件，填入預期年齡及預期的幸福感分數。
             </p>
 
         </section>

@@ -1,10 +1,6 @@
 /* ========================================
    P9｜望望生命大樹
-
-   完整個人生命探索手冊
-   跨頁資料整合
-   原始圖像與問答匯出
-   PDF下載與分享
+   生命探索手冊・精簡視覺版
 ======================================== */
 
 (function () {
@@ -13,16 +9,98 @@
 
     const $ = id => document.getElementById(id);
 
-    const PAGE_ORDER = [
+    const clean = value =>
+        typeof value === "string"
+            ? value.trim()
+            : typeof value === "number" && Number.isFinite(value)
+                ? String(value)
+                : "";
 
-        ["p3", "我的生命樹"],
-        ["p5", "我的生命軌跡"],
-        ["p2", "我的醫療選擇"],
-        ["p4", "我的重要關係"],
-        ["p6", "我的生命樹狀態與生命故事"],
-        ["p7", "我的未來準備"]
+    const list = value => [...new Set(
+        (Array.isArray(value) ? value : [value])
+            .map(v => v && typeof v === "object"
+                ? clean(v.label || v.name || v.text || v.title)
+                : clean(v))
+            .filter(Boolean)
+    )];
+
+    const date = () => new Date().toLocaleDateString("zh-TW");
+
+    const number = (v, max) => {
+
+        if (!clean(v)) return null;
+
+        const n = Number(v);
+
+        return Number.isFinite(n) && n >= 0 && n <= max
+            ? Math.round(n)
+            : null;
+    };
+
+    /* ========================================
+       醫療選擇資料
+    ======================================== */
+
+    const MEDICAL_OPTIONS = [
+
+        "希望接受",
+        "不希望接受",
+        "先試一段時間，再重新評估",
+        "由醫療委任代理人依我的意願協助決定",
+        "我還不確定"
 
     ];
+
+    const SCENARIOS = {
+
+        terminal: "末期病人",
+        coma: "不可逆轉之昏迷狀況",
+        vegetative: "永久植物人狀態",
+        dementia: "極重度失智",
+        other: "其他經中央主管機關公告之疾病狀況",
+        minimal: "最低意識狀態"
+
+    };
+
+    /* ========================================
+       重要關係敘述
+    ======================================== */
+
+    const RELATIONS = [
+
+        [
+            "zone1",
+            "生命中的重要關係",
+            "在您的生命中，",
+            "對您而言是重要的。"
+        ],
+
+        [
+            "zone2",
+            "陪伴與支持",
+            "當您生病、遇到困難或需要支持時，您希望",
+            "陪伴在身旁。"
+        ],
+
+        [
+            "zone3",
+            "醫療討論與託付",
+            "面對生命末期的醫療選擇時，您希望",
+            "參與討論或協助表達您的意願。"
+        ],
+
+        [
+            "farewell",
+            "生命最後的告別",
+            "關於生命最後的告別，您的想法是：",
+            "。"
+        ]
+
+    ];
+
+    /* ========================================
+       五大未來準備主題
+    ======================================== */
 
     const FUTURE_TOPICS = [
 
@@ -30,2248 +108,683 @@
         ["oldPlace", "未來照顧地點"],
         ["finance", "財務與文件準備"],
         ["lastPlace", "生命最後的所在"],
-        ["legacy", "生命價值與精神傳承"],
-        ["medical", "生活與醫療價值（既有紀錄）"],
-        ["funeral", "告別與身後安排（既有紀錄）"],
-        ["words", "想留下的話（既有紀錄）"]
+        ["legacy", "生命價值與精神傳承"]
 
     ];
 
-    const RELATIONSHIP_TOPICS = [
+    /* ========================================
+       生命樹狀態
+       與 P6 圖片對應一致
+    ======================================== */
 
-        ["zone1", "生命中重要的人、事、物"],
-        ["zone2", "生病或遇到困難時的陪伴"],
-        ["zone3", "醫療討論與意願表達"],
-        ["farewell", "告別式與身後事宜"]
+    const STAGES = {
 
-    ];
+        "萌芽期": [
 
-    const FIELD_LABELS = {
+            "images/01.png",
+            "讓生命慢慢扎根",
+            "面對未來，不需要急著找到答案。給自己一些時間，每一個小小的思考，都是生命探索的開始。"
 
-        general: "整體醫療選擇",
-        scenarios: "不同臨床情境",
-        scenario: "臨床情境",
-        condition: "臨床條件",
-        title: "主題",
-        label: "項目",
-        question: "問題",
-        questionText: "題目",
-        answer: "回答",
-        answerText: "回答內容",
-        selected: "選擇",
-        value: "內容",
-        note: "補充想法",
-        reason: "原因",
-        name: "名稱",
-        nickname: "暱稱",
-        userName: "使用者名稱",
-        age: "年齡",
-        currentAge: "目前年齡",
-        eventAge: "當時年齡",
-        eventText: "生命事件",
-        feeling: "生命感受分數",
-        score: "分數",
-        futureGoal: "未來目標",
-        futureHope: "未來期望",
-        lifeSupport: "維持生命治療",
-        treatment: "維持生命治療",
-        lifeSustainingTreatment: "維持生命治療",
-        nutrition: "人工營養及流體餵養",
-        artificialNutrition: "人工營養及流體餵養",
-        artificialFeeding: "人工營養及流體餵養",
-        terminal: "末期病人",
-        coma: "不可逆轉之昏迷狀況",
-        vegetative: "永久植物人狀態",
-        dementia: "極重度失智",
-        other: "其他情境或補充內容",
-        minimalConsciousness: "最低意識狀態",
-        candidate: "考慮的醫療委任代理人",
-        decisionInfluences: "可能影響醫療決策的人",
-        legacySelected: "先前留下的選擇",
-        responses: "個人回答",
-        reflection: "個人反思",
-        shareConsent: "公開分享意願"
+        ],
+
+        "茁壯期": [
+
+            "images/02.png",
+            "讓生命逐漸展開",
+            "透過聆聽、理解與對話，慢慢找到自己重視的價值，探索更多生命的可能。"
+
+        ],
+
+        "成熟期": [
+
+            "images/03.png",
+            "讓生命價值延續",
+            "將一路走來的生命經驗、重要關係及對未來的期待串連起來，讓生命價值與心願被理解。"
+
+        ]
 
     };
 
-    const TECHNICAL_KEYS = new Set([
-
-        "version",
-        "type",
-        "savedAt",
-        "updatedAt",
-        "createdAt",
-        "currentQuestion",
-        "quizCompleted",
-        "completed",
-        "id",
-        "imageData",
-        "diagramSvg",
-        "resultText"
-
-    ]);
-
-    let pdfBlob = null;
-
-    let pdfUrl = null;
-
-    let pdfFilename = "";
-
-    let isGenerating = false;
-
-    let generationNumber = 0;
-
-    let warnings = [];
-
     /* ========================================
-       一、通用文字與資料工具
+       六題生命樹探索
+       與 P6 原始題目一致
     ======================================== */
 
-    function cleanText(value) {
+    const QUESTIONS = [
 
-        if (typeof value === "string") {
+        {
+            question:
+                "當你想到「自己這一生走到現在」，你最常出現的是哪一種狀態？",
 
-            return value.trim();
+            options: [
+                "常常回想過去發生的事，特別是一些還沒想通的經驗",
+                "比較專注把現在的日子過好，不太去想太遠的事",
+                "會不自覺開始想：「如果未來有一天發生什麼，我希望怎麼安排？」"
+            ]
+        },
 
+        {
+            question:
+                "如果有人問你：「你覺得未來的醫療決定重要嗎？」你內心最接近的反應是？",
+
+            options: [
+                "我會先想到自己或家人過去的醫療經驗",
+                "覺得活在當下就好，未來的事情以後再說",
+                "覺得可以開始思考未來可能面對的醫療選擇"
+            ]
+        },
+
+        {
+            question:
+                "當你看到與疾病、老化或死亡相關的新聞時，你通常會？",
+
+            options: [
+                "想起過去自己或家人的經驗",
+                "看過就算了，回到眼前生活",
+                "開始想：「如果是我，我會怎麼希望？」"
+            ]
+        },
+
+        {
+            question:
+                "當談到「重大醫療決定」或「生命末期選擇」，你的感受比較接近？",
+
+            options: [
+                "覺得壓力很大，會想避開這些話題",
+                "雖然不輕鬆，但可以聽、可以想",
+                "覺得這是理解生命、照顧自己的重要一部分"
+            ]
+        },
+
+        {
+            question:
+                "面對「無法掌控的事情」（例如疾病、意外），你通常會？",
+
+            options: [
+                "希望不要發生，也不太想談",
+                "接受有些事無法控制，但順其自然",
+                "嘗試從中找意義，思考自己能選擇的部分"
+            ]
+        },
+
+        {
+            question:
+                "對你來說，談論生死比較像是？",
+
+            options: [
+                "一個會讓人不舒服的話題",
+                "一個必要但不常碰觸的議題",
+                "一個幫助整理人生價值的過程"
+            ]
         }
 
-        if (
-            typeof value === "number" &&
-            Number.isFinite(value)
-        ) {
+    ];
 
-            return String(value);
+    /* ========================================
+       PDF 狀態
+    ======================================== */
 
-        }
+    let pdfBlob = null;
+    let pdfUrl = null;
+    let pdfFilename = "";
+    let pdfTitle = "";
 
-        return "";
-
-    }
-
-    function numberValue(value) {
-
-        if (
-            value === "" ||
-            value === null ||
-            value === undefined
-        ) {
-
-            return null;
-
-        }
-
-        const number = Number(value);
-
-        return Number.isFinite(number)
-
-            ? number
-
-            : null;
-
-    }
-
-    /* 年齡以整數呈現 */
-
-    function formatAge(value) {
-
-        const number =
-            numberValue(value);
-
-        return number === null
-
-            ? ""
-
-            : String(Math.round(number));
-
-    }
-
-    /* 分數避免浮點數尾差 */
-
-    function formatScore(value) {
-
-        const number =
-            numberValue(value);
-
-        return number === null
-
-            ? cleanText(value)
-
-            : String(
-
-                Math.round(number * 100) / 100
-
-            );
-
-    }
-
-    function textList(value) {
-
-        const items = Array.isArray(value)
-
-            ? value
-
-            : [value];
-
-        return Array.from(
-
-            new Set(
-
-                items.map(item => {
-
-                    if (
-                        item &&
-                        typeof item === "object"
-                    ) {
-
-                        return (
-
-                            cleanText(item.label) ||
-
-                            cleanText(item.name) ||
-
-                            cleanText(item.text) ||
-
-                            cleanText(item.title)
-
-                        );
-
-                    }
-
-                    return cleanText(item);
-
-                }).filter(Boolean)
-
-            )
-
-        );
-
-    }
+    let busy = false;
+    let generation = 0;
+    let warnings = [];
 
     function getData(page) {
 
-        if (!window.LifeStorage) {
+        if (!window.LifeStorage) return null;
 
-            return null;
+        return typeof LifeStorage.load === "function"
 
-        }
+            ? LifeStorage.load(page)
 
-        if (
-            typeof LifeStorage.load === "function"
-        ) {
-
-            return LifeStorage.load(page);
-
-        }
-
-        const all =
-            LifeStorage.getAll() || {};
-
-        return all[page]?.content || null;
-
+            : (LifeStorage.getAll() || {})[page]?.content || null;
     }
 
-    function getDate() {
+    function showStatus(message, error = false) {
 
-        return new Date().toLocaleDateString(
-            "zh-TW"
-        );
-
-    }
-
-    function textBlock(title, text) {
-
-        return {
-
-            type: "text",
-
-            title: title,
-
-            text: cleanText(text)
-
-        };
-
-    }
-
-    function imageBlock(title, source) {
-
-        return {
-
-            type: "image",
-
-            title: title,
-
-            source: source
-
-        };
-
-    }
-
-    function addText(blocks, title, value) {
-
-        const text =
-            cleanText(value);
-
-        if (text) {
-
-            blocks.push(
-
-                textBlock(title, text)
-
-            );
-
-        }
-
-    }
-
-    /* ========================================
-       二、補充資料遞迴整理
-
-       將未預先定義的個人回答一併保留，
-       避免新版加入欄位後漏匯出。
-    ======================================== */
-
-    function flattenAnswers(value, path = "") {
-
-        const lines = [];
-
-        if (
-            value === null ||
-            value === undefined ||
-            value === ""
-        ) {
-
-            return lines;
-
-        }
-
-        if (Array.isArray(value)) {
-
-            value.forEach((item, index) => {
-
-                lines.push(
-
-                    ...flattenAnswers(
-
-                        item,
-
-                        path + " " + (index + 1)
-
-                    )
-
-                );
-
-            });
-
-            return lines;
-
-        }
-
-        if (typeof value === "object") {
-
-            Object.entries(value).forEach(
-                ([key, item]) => {
-
-                    if (TECHNICAL_KEYS.has(key)) {
-
-                        return;
-
-                    }
-
-                    const label =
-                        FIELD_LABELS[key] || key;
-
-                    const nextPath = path
-
-                        ? path + "／" + label
-
-                        : label;
-
-                    lines.push(
-
-                        ...flattenAnswers(
-                            item,
-                            nextPath
-                        )
-
-                    );
-
-                }
-            );
-
-            return lines;
-
-        }
-
-        let text;
-
-        if (typeof value === "boolean") {
-
-            text = value ? "是" : "否";
-
-        } else {
-
-            text = cleanText(value);
-
-        }
-
-        /* 避免將圖像原始碼當作文字列印 */
-
-        if (
-
-            !text ||
-
-            text.startsWith("data:image/") ||
-
-            text.trim().startsWith("<svg")
-
-        ) {
-
-            return lines;
-
-        }
-
-        if (/年齡/.test(path)) {
-
-            text = formatAge(value) || text;
-
-        }
-
-        if (/分數/.test(path)) {
-
-            text = formatScore(value);
-
-        }
-
-        lines.push(
-
-            path
-
-                ? path + "：" + text
-
-                : text
-
-        );
-
-        return lines;
-
-    }
-
-    function addRemainingFields(
-        blocks,
-        data,
-        excluded
-    ) {
-
-        const remaining = {};
-
-        Object.entries(data || {}).forEach(
-            ([key, value]) => {
-
-                if (
-                    !excluded.includes(key) &&
-                    !TECHNICAL_KEYS.has(key)
-                ) {
-
-                    remaining[key] = value;
-
-                }
-
-            }
-        );
-
-        const lines =
-            flattenAnswers(remaining);
-
-        if (lines.length) {
-
-            blocks.push(
-
-                textBlock(
-
-                    "其他個人填寫紀錄",
-
-                    lines.join("\n")
-
-                )
-
-            );
-
-        }
-
-    }
-
-    /* ========================================
-       三、P3本機生命樹紀錄
-
-       SurveyCake外部問卷不在此資料來源。
-    ======================================== */
-
-    function buildP3(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        const lines =
-            flattenAnswers(data);
-
-        if (lines.length) {
-
-            blocks.push(
-
-                textBlock(
-
-                    "探索紀錄",
-
-                    lines.join("\n")
-
-                )
-
-            );
-
-        }
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       四、P5生命軌跡
-    ======================================== */
-
-    function buildTrajectory(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        addText(
-
-            blocks,
-
-            "我的名稱",
-
-            data.userName || data.nickname
-
-        );
-
-        const currentAge =
-            formatAge(data.currentAge);
-
-        if (currentAge) {
-
-            addText(
-
-                blocks,
-
-                "目前年齡",
-
-                currentAge + " 歲"
-
-            );
-
-        }
-
-        const points =
-            Array.isArray(data.points)
-
-                ? data.points
-
-                : [];
-
-        /* 優先保留原本繪製的圖像 */
-
-        if (
-            typeof data.imageData === "string" &&
-            data.imageData.startsWith("data:image/")
-        ) {
-
-            blocks.push(
-
-                imageBlock(
-
-                    "我的生命軌跡圖",
-
-                    data.imageData
-
-                )
-
-            );
-
-        } else if (points.length) {
-
-            const graph =
-                rebuildTrajectory(points, data.currentAge);
-
-            if (graph) {
-
-                blocks.push(
-
-                    imageBlock(
-
-                        "我的生命軌跡圖（依暫存節點重繪）",
-
-                        graph
-
-                    )
-
-                );
-
-            }
-
-        }
-
-        /* 生命事件與感受 */
-
-        points.forEach((point, index) => {
-
-            if (!point) return;
-
-            const age =
-
-                formatAge(point.eventAge) ||
-
-                formatAge(point.xAge) ||
-
-                formatAge(point.age);
-
-            const event =
-
-                cleanText(point.eventText) ||
-
-                cleanText(point.event) ||
-
-                cleanText(point.text);
-
-            const feeling =
-
-                formatScore(
-
-                    point.feeling ?? point.score
-
-                );
-
-            const lines = [];
-
-            if (age) {
-
-                lines.push(
-
-                    "當時年齡：" + age + " 歲"
-
-                );
-
-            }
-
-            if (event) {
-
-                lines.push(
-
-                    "生命事件：" + event
-
-                );
-
-            }
-
-            if (feeling) {
-
-                lines.push(
-
-                    "生命感受分數：" + feeling
-
-                );
-
-            }
-
-            Object.entries(point).forEach(
-                ([key, value]) => {
-
-                    if ([
-
-                        "eventAge",
-
-                        "xAge",
-
-                        "age",
-
-                        "eventText",
-
-                        "event",
-
-                        "text",
-
-                        "feeling",
-
-                        "score"
-
-                    ].includes(key)) {
-
-                        return;
-
-                    }
-
-                    if (!TECHNICAL_KEYS.has(key)) {
-
-                        lines.push(
-
-                            ...flattenAnswers(
-
-                                value,
-
-                                FIELD_LABELS[key] || key
-
-                            )
-
-                        );
-
-                    }
-
-                }
-            );
-
-            if (lines.length) {
-
-                addText(
-
-                    blocks,
-
-                    "重要生命事件 " + (index + 1),
-
-                    lines.join("\n")
-
-                );
-
-            }
-
-        });
-
-        addText(
-
-            blocks,
-
-            "我對未來的目標與期待",
-
-            data.futureGoal
-
-        );
-
-        addRemainingFields(
-
-            blocks,
-
-            data,
-
-            [
-
-                "userName",
-                "nickname",
-                "currentAge",
-                "points",
-                "imageData",
-                "futureGoal"
-
-            ]
-
-        );
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       五、生命軌跡圖片備用重繪
-    ======================================== */
-
-    function rebuildTrajectory(points, currentAge) {
-
-        const validPoints = points.map(point => {
-
-            if (!point) return null;
-
-            const age = numberValue(
-
-                point.eventAge !== "" &&
-                point.eventAge != null
-
-                    ? point.eventAge
-
-                    : point.xAge ?? point.age
-
-            );
-
-            const score = numberValue(
-
-                point.feeling ?? point.score
-
-            );
-
-            if (age === null || score === null) {
-
-                return null;
-
-            }
-
-            return {
-
-                age: age,
-
-                score: score
-
-            };
-
-        }).filter(Boolean);
-
-        if (!validPoints.length) {
-
-            return null;
-
-        }
-
-        validPoints.sort(
-
-            (a, b) => a.age - b.age
-
-        );
-
-        const canvas =
-            document.createElement("canvas");
-
-        canvas.width = 1100;
-
-        canvas.height = 650;
-
-        const ctx =
-            canvas.getContext("2d");
-
-        ctx.fillStyle = "#fffdf2";
-
-        ctx.fillRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
-
-        const left = 100;
-        const right = 1040;
-        const top = 85;
-        const bottom = 540;
-
-        const maxAge = Math.max(
-
-            120,
-
-            ...validPoints.map(p => p.age)
-
-        );
-
-        const hasFeeling =
-            points.some(
-                p => p && p.feeling != null
-            );
-
-        const minScore = Math.min(
-
-            0,
-
-            ...validPoints.map(p => p.score)
-
-        );
-
-        const maxScore = Math.max(
-
-            hasFeeling ? 100 : 10,
-
-            ...validPoints.map(p => p.score)
-
-        );
-
-        const getX = age =>
-
-            left +
-            age / maxAge *
-            (right - left);
-
-        const getY = score =>
-
-            bottom -
-            (score - minScore) /
-            (maxScore - minScore) *
-            (bottom - top);
-
-        ctx.font =
-            "24px sans-serif";
-
-        ctx.fillStyle =
-            "#6c584c";
-
-        ctx.fillText(
-            "生命感受分數",
-            left,
-            45
-        );
-
-        /* 格線 */
-
-        ctx.strokeStyle =
-            "#dedbcd";
-
-        ctx.lineWidth = 1;
-
-        for (let i = 0; i <= 6; i++) {
-
-            const age =
-                maxAge / 6 * i;
-
-            const x =
-                getX(age);
-
-            ctx.beginPath();
-
-            ctx.moveTo(x, top);
-
-            ctx.lineTo(x, bottom);
-
-            ctx.stroke();
-
-            ctx.textAlign = "center";
-
-            ctx.fillText(
-
-                formatAge(age),
-
-                x,
-
-                bottom + 35
-
-            );
-
-        }
-
-        for (let i = 0; i <= 5; i++) {
-
-            const score =
-
-                minScore +
-
-                (maxScore - minScore) / 5 * i;
-
-            const y =
-                getY(score);
-
-            ctx.beginPath();
-
-            ctx.moveTo(left, y);
-
-            ctx.lineTo(right, y);
-
-            ctx.stroke();
-
-            ctx.textAlign = "right";
-
-            ctx.fillText(
-
-                formatScore(score),
-
-                left - 12,
-
-                y + 7
-
-            );
-
-        }
-
-        /* 現在年齡 */
-
-        const now =
-            numberValue(currentAge);
-
-        if (
-            now !== null &&
-            now >= 0 &&
-            now <= maxAge
-        ) {
-
-            ctx.strokeStyle =
-                "#a98467";
-
-            ctx.setLineDash([8, 8]);
-
-            ctx.beginPath();
-
-            ctx.moveTo(getX(now), top);
-
-            ctx.lineTo(getX(now), bottom);
-
-            ctx.stroke();
-
-            ctx.setLineDash([]);
-
-        }
-
-        /* 生命軌跡連線 */
-
-        ctx.strokeStyle =
-            "#79895e";
-
-        ctx.lineWidth = 4;
-
-        ctx.beginPath();
-
-        validPoints.forEach((point, index) => {
-
-            const x =
-                getX(point.age);
-
-            const y =
-                getY(point.score);
-
-            if (index === 0) {
-
-                ctx.moveTo(x, y);
-
-            } else {
-
-                ctx.lineTo(x, y);
-
-            }
-
-        });
-
-        ctx.stroke();
-
-        validPoints.forEach((point, index) => {
-
-            const x =
-                getX(point.age);
-
-            const y =
-                getY(point.score);
-
-            ctx.beginPath();
-
-            ctx.arc(
-                x,
-                y,
-                8,
-                0,
-                Math.PI * 2
-            );
-
-            ctx.fillStyle =
-                "#79895e";
-
-            ctx.fill();
-
-            ctx.font =
-                "18px sans-serif";
-
-            ctx.textAlign =
-                "center";
-
-            ctx.fillStyle =
-                "#6c584c";
-
-            ctx.fillText(
-
-                String(index + 1),
-
-                x,
-
-                y - 15
-
-            );
-
-        });
-
-        ctx.textAlign = "center";
-
-        ctx.font =
-            "22px sans-serif";
-
-        ctx.fillText(
-
-            "年齡（歲）",
-
-            (left + right) / 2,
-
-            625
-
-        );
-
-        return canvas.toDataURL("image/png");
-
-    }
-
-    /* ========================================
-       六、P2醫療選擇
-    ======================================== */
-
-    function buildMedical(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        /* 保留實際填寫的所有醫療回答 */
-
-        const lines =
-            flattenAnswers(data);
-
-        if (lines.length) {
-
-            addText(
-
-                blocks,
-
-                "我的醫療選擇與想法",
-
-                lines.join("\n")
-
-            );
-
-        }
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       七、P4重要關係
-    ======================================== */
-
-    function buildRelationships(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        /* 同心圓圖像 */
-
-        if (
-            typeof data.diagramSvg === "string" &&
-            data.diagramSvg.trim().startsWith("<svg")
-        ) {
-
-            blocks.push(
-
-                imageBlock(
-
-                    "我的重要關係同心圓",
-
-                    data.diagramSvg
-
-                )
-
-            );
-
-        } else if (
-            typeof data.imageData === "string" &&
-            data.imageData.startsWith("data:image/")
-        ) {
-
-            blocks.push(
-
-                imageBlock(
-
-                    "我的重要關係圖",
-
-                    data.imageData
-
-                )
-
-            );
-
-        }
-
-        /* 逐題輸出 */
-
-        const zones =
-            data.zones || {};
-
-        RELATIONSHIP_TOPICS.forEach(
-            ([key, title]) => {
-
-                const people =
-                    textList(zones[key]);
-
-                if (people.length) {
-
-                    addText(
-
-                        blocks,
-
-                        title,
-
-                        people.join("、")
-
-                    );
-
-                }
-
-            }
-        );
-
-        addText(
-
-            blocks,
-
-            "告別安排及補充想法",
-
-            data.farewellNote
-
-        );
-
-        /* 保留P4原有完整整理結果 */
-
-        if (data.resultText) {
-
-            addText(
-
-                blocks,
-
-                "完整關係探索紀錄",
-
-                data.resultText
-
-            );
-
-        }
-
-        /* 保留自訂及其他填寫內容 */
-
-        addRemainingFields(
-
-            blocks,
-
-            data,
-
-            [
-
-                "diagramSvg",
-                "imageData",
-                "farewellNote",
-                "resultText"
-
-            ]
-
-        );
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       八、P6生命樹測驗與故事
-    ======================================== */
-
-    function buildStory(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        const matrix =
-            data.matrix;
-
-        /* 測驗生命樹結果 */
-
-        if (matrix) {
-
-            addText(
-
-                blocks,
-
-                "我的生命樹狀態",
-
-                matrix.stage ||
-
-                data.result_stage
-
-            );
-
-            const stageImages = {
-
-                "萌芽期": "images/02.png",
-
-                "茁壯期": "images/01.png",
-
-                "成熟期": "images/03.png"
-
-            };
-
-            const stage =
-                matrix.stage ||
-                data.result_stage;
-
-            if (stageImages[stage]) {
-
-                blocks.push(
-
-                    imageBlock(
-
-                        "此刻的生命樹",
-
-                        stageImages[stage]
-
-                    )
-
-                );
-
-            }
-
-            const xMap = {
-
-                Past: "過去",
-
-                Present: "現在",
-
-                Future: "未來"
-
-            };
-
-            const yMap = {
-
-                Reluctance: "不情願",
-
-                Acceptance: "接受",
-
-                Growth: "成長"
-
-            };
-
-            const lines = [
-
-                "時間取向：" +
-
-                (xMap[matrix.x] || matrix.x || ""),
-
-                "情緒／靈性調節：" +
-
-                (yMap[matrix.y] || matrix.y || ""),
-
-                "九宮格代碼：" +
-
-                (matrix.code || ""),
-
-                "生命樹狀態：" +
-
-                (matrix.name || ""),
-
-                "三組分類：" +
-
-                (matrix.stage || "")
-
-            ];
-
-            if (matrix.xScores) {
-
-                lines.push(
-
-                    "時間取向選項次數：過去 " +
-
-                    matrix.xScores.past +
-
-                    "、現在 " +
-
-                    matrix.xScores.present +
-
-                    "、未來 " +
-
-                    matrix.xScores.future
-
-                );
-
-            }
-
-            if (matrix.yScores) {
-
-                lines.push(
-
-                    "情緒／靈性選項次數：不情願 " +
-
-                    matrix.yScores.reluctance +
-
-                    "、接受 " +
-
-                    matrix.yScores.acceptance +
-
-                    "、成長 " +
-
-                    matrix.yScores.growth
-
-                );
-
-            }
-
-            lines.push(
-
-                "X軸同分決勝：" +
-
-                (matrix.xTieBreak ? "是" : "否"),
-
-                "Y軸同分決勝：" +
-
-                (matrix.yTieBreak ? "是" : "否")
-
-            );
-
-            addText(
-
-                blocks,
-
-                "多維度測驗分類結果",
-
-                lines.join("\n")
-
-            );
-
-        }
-
-        /* 六題原始作答 */
-
-        if (
-            Array.isArray(data.quizDetails)
-        ) {
-
-            data.quizDetails.forEach(item => {
-
-                if (
-                    item &&
-                    item.answer != null
-                ) {
-
-                    addText(
-
-                        blocks,
-
-                        (item.question || "") +
-
-                        "｜" +
-
-                        (item.questionText || ""),
-
-                        item.answer +
-
-                        "．" +
-
-                        (item.answerText || "")
-
-                    );
-
-                }
-
-            });
-
-        } else if (
-            Array.isArray(data.quizAnswers)
-        ) {
-
-            const answers =
-                data.quizAnswers.map(
-
-                    (answer, index) =>
-
-                        "Q" +
-
-                        (index + 1) +
-
-                        "：" +
-
-                        (
-                            answer == null
-
-                                ? "未作答"
-
-                                : answer
-                        )
-
-                );
-
-            addText(
-
-                blocks,
-
-                "六題探索測驗答案",
-
-                answers.join("\n")
-
-            );
-
-        }
-
-        if (
-            Array.isArray(data.quizAnswers) &&
-            data.quizAnswers.some(a => a !== null) &&
-            !data.quizCompleted
-        ) {
-
-            addText(
-
-                blocks,
-
-                "測驗完成狀態",
-
-                "測驗尚未完成，僅保留目前作答紀錄。"
-
-            );
-
-        }
-
-        /* 個人故事 */
-
-        addText(
-            blocks,
-            "我的暱稱",
-            data.nickname
-        );
-
-        if (
-            Array.isArray(data.likedStories) &&
-            data.likedStories.length
-        ) {
-
-            const stories =
-                data.likedStories.map(story => {
-
-                    return (
-
-                        cleanText(story.reason) +
-
-                        "（" +
-
-                        cleanText(story.nickname) +
-
-                        "）"
-
-                    );
-
-                });
-
-            addText(
-
-                blocks,
-
-                "觸動我的ACP生命故事",
-
-                stories.join("\n")
-
-            );
-
-        }
-
-        addText(
-            blocks,
-            "故事中最觸動我的部分",
-            data.resonance
-        );
-
-        addText(
-            blocks,
-            "我願意思索預立醫療的原因",
-            data.reason
-        );
-
-        addText(
-            blocks,
-            "我為自己留下的一句話",
-            data.reflection
-        );
-
-        /* 公開分享意願 */
-
-        if (
-
-            data.shareConsent === "yes" ||
-
-            data.shareConsent === "no" ||
-
-            data.nickname ||
-
-            data.reason ||
-
-            data.reflection
-
-        ) {
-
-            const consent =
-
-                data.shareConsent === "yes"
-
-                    ? "願意在提供研究紀錄後，經研究團隊去識別化處理，公開分享預立醫療思索原因及留給自己的一句話。"
-
-                    : data.shareConsent === "no"
-
-                        ? "不願意公開分享上述生命故事。"
-
-                        : "尚未選擇，不視為同意公開。";
-
-            addText(
-
-                blocks,
-
-                "生命故事公開分享意願",
-
-                consent
-
-            );
-
-        }
-
-        addRemainingFields(
-
-            blocks,
-
-            data,
-
-            [
-
-                "matrix",
-                "quizAnswers",
-                "quizDetails",
-                "result_X",
-                "result_Y",
-                "result_code",
-                "result_stage",
-                "nickname",
-                "likedStories",
-                "resonance",
-                "reason",
-                "reflection",
-                "shareConsent"
-
-            ]
-
-        );
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       九、P7未來準備
-    ======================================== */
-
-    function buildFuture(data) {
-
-        const blocks = [];
-
-        if (!data) return blocks;
-
-        const responses =
-            data.responses || {};
-
-        FUTURE_TOPICS.forEach(
-            ([key, title]) => {
-
-                const response =
-                    responses[key];
-
-                if (!response) return;
-
-                const lines = [];
-
-                if (key === "proxy") {
-
-                    if (response.candidate) {
-
-                        lines.push(
-
-                            "考慮的代理人／意願表達支持者：" +
-
-                            response.candidate
-
-                        );
-
-                    }
-
-                    if (
-                        response.decisionInfluences
-                    ) {
-
-                        lines.push(
-
-                            "可能影響決策的人：" +
-
-                            response.decisionInfluences
-
-                        );
-
-                    }
-
-                }
-
-                textList(
-                    response.selected
-                ).forEach(value => {
-
-                    lines.push("・" + value);
-
-                });
-
-                if (
-                    textList(
-                        response.legacySelected
-                    ).length
-                ) {
-
-                    lines.push(
-
-                        "先前的選擇：" +
-
-                        textList(
-
-                            response.legacySelected
-
-                        ).join("、")
-
-                    );
-
-                }
-
-                if (response.note) {
-
-                    lines.push(
-
-                        "補充想法：" +
-
-                        response.note
-
-                    );
-
-                }
-
-                /* 其他新版補充欄位 */
-
-                Object.entries(response).forEach(
-                    ([field, value]) => {
-
-                        if (
-                            [
-
-                                "selected",
-
-                                "legacySelected",
-
-                                "candidate",
-
-                                "decisionInfluences",
-
-                                "note"
-
-                            ].includes(field)
-                        ) {
-
-                            return;
-
-                        }
-
-                        lines.push(
-
-                            ...flattenAnswers(
-
-                                value,
-
-                                FIELD_LABELS[field] || field
-
-                            )
-
-                        );
-
-                    }
-                );
-
-                if (lines.length) {
-
-                    addText(
-
-                        blocks,
-
-                        title,
-
-                        lines.join("\n")
-
-                    );
-
-                }
-
-            }
-        );
-
-        /* 保留其他未知主題 */
-
-        const known =
-            FUTURE_TOPICS.map(item => item[0]);
-
-        Object.entries(responses).forEach(
-            ([key, response]) => {
-
-                if (known.includes(key)) {
-
-                    return;
-
-                }
-
-                const lines =
-                    flattenAnswers(response);
-
-                if (lines.length) {
-
-                    addText(
-
-                        blocks,
-
-                        FIELD_LABELS[key] || key,
-
-                        lines.join("\n")
-
-                    );
-
-                }
-
-            }
-        );
-
-        addRemainingFields(
-
-            blocks,
-
-            data,
-
-            [
-
-                "responses",
-
-                "proxyCandidate",
-
-                "decisionInfluences",
-
-                "proxyValues",
-
-                "resultText"
-
-            ]
-
-        );
-
-        return blocks;
-
-    }
-
-    /* ========================================
-       十、整合全部頁面
-    ======================================== */
-
-    function buildChapters() {
-
-        const builders = {
-
-            p3: buildP3,
-
-            p5: buildTrajectory,
-
-            p2: buildMedical,
-
-            p4: buildRelationships,
-
-            p6: buildStory,
-
-            p7: buildFuture
-
-        };
-
-        return PAGE_ORDER.map(
-            ([page, title]) => {
-
-                const data =
-                    getData(page);
-
-                const blocks =
-                    builders[page](data);
-
-                return {
-
-                    page: page,
-
-                    title: title,
-
-                    blocks: blocks.filter(
-
-                        block =>
-
-                            block.type === "image" ||
-
-                            Boolean(block.text)
-
-                    )
-
-                };
-
-            }
-        ).filter(
-
-            chapter =>
-                chapter.blocks.length > 0
-
-        );
-
-    }
-
-    /* ========================================
-       十一、PDF操作狀態
-    ======================================== */
-
-    function showStatus(
-        message,
-        isError = false
-    ) {
-
-        $("pdfStatus").textContent =
-            message;
+        $("pdfStatus").textContent = message;
 
         $("pdfStatus").classList.toggle(
-
             "is-error",
-
-            isError
-
+            error
         );
-
     }
 
     function releasePdf() {
 
         if (pdfUrl) {
-
             URL.revokeObjectURL(pdfUrl);
-
         }
 
         pdfBlob = null;
-
         pdfUrl = null;
-
         pdfFilename = "";
-
+        pdfTitle = "";
     }
 
     function updateButtons() {
 
-        $("generatePdfBtn").disabled =
-            isGenerating;
+        $("generatePdfBtn").disabled = busy;
 
         $("downloadPdfBtn").disabled =
-
-            isGenerating || !pdfBlob;
+            busy || !pdfBlob;
 
         $("sharePdfBtn").disabled =
+            busy || !pdfBlob;
 
-            isGenerating || !pdfBlob;
-
-        $("clearAllBtn").disabled =
-            isGenerating;
-
+        $("clearAllBtn").disabled = busy;
     }
 
     /* ========================================
-       十二、圖片載入
+       圖片載入
     ======================================== */
 
     function loadImage(source) {
 
-        return new Promise(
-            (resolve, reject) => {
+        return new Promise((resolve, reject) => {
 
-                let temporaryUrl = null;
+            if (
+                typeof source !== "string" ||
+                !source.trim()
+            ) {
 
-                if (
-                    typeof source === "string" &&
-                    source.trim().startsWith("<svg")
-                ) {
+                reject(new Error("圖片不存在"));
+                return;
+            }
 
-                    const blob =
-                        new Blob(
+            let url = null;
 
-                            [source],
+            if (source.trim().startsWith("<svg")) {
 
-                            {
-                                type: "image/svg+xml;charset=utf-8"
-                            }
+                url = URL.createObjectURL(
 
-                        );
-
-                    temporaryUrl =
-                        URL.createObjectURL(blob);
-
-                }
-
-                const image =
-                    new Image();
-
-                let finished = false;
-
-                function finish(error) {
-
-                    if (finished) return;
-
-                    finished = true;
-
-                    clearTimeout(timer);
-
-                    if (temporaryUrl) {
-
-                        URL.revokeObjectURL(
-                            temporaryUrl
-                        );
-
-                    }
-
-                    if (error) {
-
-                        reject(error);
-
-                    } else {
-
-                        resolve(image);
-
-                    }
-
-                }
-
-                const timer = setTimeout(
-                    () => {
-
-                        finish(
-                            new Error("圖片載入逾時")
-                        );
-
-                    },
-
-                    15000
+                    new Blob(
+                        [source],
+                        { type: "image/svg+xml;charset=utf-8" }
+                    )
 
                 );
-
-                image.onload = () => {
-
-                    finish(null);
-
-                };
-
-                image.onerror = () => {
-
-                    finish(
-                        new Error("圖片載入失敗")
-                    );
-
-                };
-
-                image.src =
-                    temporaryUrl || source;
-
             }
-        );
 
+            const image = new Image();
+
+            let done = false;
+
+            const timer = setTimeout(
+                () => finish(new Error("圖片載入逾時")),
+                12000
+            );
+
+            function finish(error) {
+
+                if (done) return;
+
+                done = true;
+
+                clearTimeout(timer);
+
+                if (url) {
+                    URL.revokeObjectURL(url);
+                }
+
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(image);
+                }
+            }
+
+            image.onload = () => finish(null);
+
+            image.onerror = () =>
+                finish(new Error("圖片載入失敗"));
+
+            image.src = url || source;
+
+        });
     }
 
     /* ========================================
-       十三、A4 PDF繪製工具
-
-       使用Canvas繪製繁體中文，
-       避免中文字型亂碼。
+       整理生命軌跡資料
+       不再重複匯出 eventRows 原始欄位
     ======================================== */
 
-    function createPdfWriter(doc) {
+    function trajectoryRows(data) {
 
-        const WIDTH = 1240;
+        const source =
+            Array.isArray(data?.eventRows) &&
+            data.eventRows.length
 
-        const HEIGHT = 1754;
+                ? data.eventRows
 
-        const MARGIN = 90;
+                : Array.isArray(data?.points)
+                    ? data.points
+                    : [];
 
-        const CONTENT_WIDTH =
-            WIDTH - MARGIN * 2;
+        return source
 
-        const BOTTOM = 1615;
+            .filter(Boolean)
 
-        const canvas =
-            document.createElement("canvas");
+            .map((r, i) => ({
 
-        canvas.width = WIDTH;
+                index: i + 1,
 
-        canvas.height = HEIGHT;
+                age: number(
+                    clean(r.age) ||
+                    clean(r.eventAge) ||
+                    clean(r.xAge),
+                    120
+                ),
 
-        const ctx =
-            canvas.getContext("2d");
+                score: number(
+                    r.score ?? r.feeling,
+                    100
+                ),
 
-        let y = MARGIN;
+                event: clean(
+                    r.text ??
+                    r.eventText ??
+                    r.event
+                )
 
-        let pages = 0;
+            }))
 
-        let active = false;
-
-        let currentTitle = "";
-
-        function setFont(
-            size,
-            weight = "normal"
-        ) {
-
-            ctx.font =
-
-                weight +
-
-                " " +
-
-                size +
-
-                'px "Chiron GoRound TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-
-        }
-
-        /* 自動換行 */
-
-        function wrap(text, maxWidth) {
-
-            const lines = [];
-
-            String(text).split("\n").forEach(
-                paragraph => {
-
-                    if (!paragraph) {
-
-                        lines.push("");
-
-                        return;
-
-                    }
-
-                    let line = "";
-
-                    for (const char of paragraph) {
-
-                        const test =
-                            line + char;
-
-                        if (
-
-                            ctx.measureText(test).width >
-
-                            maxWidth &&
-
-                            line
-
-                        ) {
-
-                            lines.push(line);
-
-                            line = char;
-
-                        } else {
-
-                            line = test;
-
-                        }
-
-                    }
-
-                    lines.push(line);
-
-                }
+            .filter(r =>
+                r.age !== null ||
+                r.score !== null ||
+                r.event
             );
+    }
 
-            return lines;
+    /* ========================================
+       整理醫療選擇資料
+    ======================================== */
 
-        }
+    function medicalAnswers(data) {
 
-        /* 開始新頁 */
+        const g = data?.general || {};
 
-        function startPage(title = "") {
+        return {
 
-            ctx.fillStyle = "#fffdf4";
+            general: [
+                clean(g.lifeTreatment),
+                clean(g.nutrition)
+            ],
 
-            ctx.fillRect(
-                0,
-                0,
-                WIDTH,
-                HEIGHT
-            );
+            scenarios:
 
-            ctx.fillStyle = "#6c584c";
+                (
+                    Array.isArray(data?.scenarios)
+                        ? data.scenarios
+                        : []
+                )
 
-            ctx.textAlign = "left";
+                .filter(s => s && (
+                    clean(s.lifeTreatment) ||
+                    clean(s.nutrition)
+                ))
 
-            ctx.textBaseline = "alphabetic";
+        };
+    }
 
-            y = MARGIN;
+    /* ========================================
+       整理未來準備摘要
+    ======================================== */
 
-            active = true;
+    function futureItems(data, key) {
 
-            currentTitle = title;
+        const r = data?.responses?.[key] || {};
 
-            if (title) {
+        const items = [];
 
-                setFont(29, "bold");
+        const add = (text, chip = false) => {
 
-                ctx.fillText(
-                    title,
-                    MARGIN,
-                    y
+            const value = clean(text);
+
+            if (value) {
+                items.push({ text: value, chip });
+            }
+        };
+
+        if (key === "proxy") {
+
+            const candidate =
+
+                list(r.candidate).join("、") ||
+
+                list(data?.proxyCandidate).join("、");
+
+            const influence =
+
+                list(r.decisionInfluences).join("、") ||
+
+                list(data?.decisionInfluences).join("、");
+
+            if (candidate) {
+
+                add(
+                    "考慮的代理人／意願表達支持者：" +
+                    candidate
                 );
-
-                y += 42;
-
-                ctx.strokeStyle =
-                    "#d4c7aa";
-
-                ctx.lineWidth = 2;
-
-                ctx.beginPath();
-
-                ctx.moveTo(
-                    MARGIN,
-                    y
-                );
-
-                ctx.lineTo(
-                    WIDTH - MARGIN,
-                    y
-                );
-
-                ctx.stroke();
-
-                y += 44;
 
             }
 
+            if (influence) {
+
+                add(
+                    "可能影響決策的人：" +
+                    influence
+                );
+
+            }
         }
 
-        /* 完成頁面 */
+        list(r.selected).forEach(v => {
 
-        function finishPage() {
+            add(v, true);
+
+        });
+
+        const legacy = list(r.legacySelected)
+
+            .filter(v => !list(r.selected).includes(v));
+
+        if (legacy.length) {
+
+            add(
+                "先前留下的選擇：" +
+                legacy.join("、")
+            );
+
+        }
+
+        if (
+            key === "proxy" &&
+            !list(r.selected).length
+        ) {
+
+            list(data?.proxyValues).forEach(v => {
+
+                add(v, true);
+
+            });
+        }
+
+        if (clean(r.note)) {
+
+            add("補充想法：" + clean(r.note));
+
+        }
+
+        return items;
+    }
+
+    /* ========================================
+       整理六題生命樹問答
+    ======================================== */
+
+    function quizRecords(data) {
+
+        return QUESTIONS.map((q, i) => {
+
+            const item = data?.quizDetails?.[i] || {};
+
+            const answer = clean(
+                item.answer ??
+                data?.quizAnswers?.[i]
+            );
+
+            const full =
+
+                clean(item.answerText) ||
+
+                (
+                    ["A", "B", "C"].includes(answer)
+
+                        ? q.options[
+                            ["A", "B", "C"].indexOf(answer)
+                        ]
+
+                        : ""
+                );
+
+            return {
+
+                question:
+                    clean(item.questionText) ||
+                    q.question,
+
+                answer:
+
+                    answer
+
+                        ? [answer, full]
+                            .filter(Boolean)
+                            .join("．")
+
+                        : ""
+
+            };
+
+        });
+    }
+
+    function storyHasData(data) {
+
+        return Boolean(data && (
+
+            quizRecords(data).some(q => q.answer) ||
+
+            clean(data.matrix?.stage || data.result_stage) ||
+
+            data.nickname ||
+
+            data.resonance ||
+
+            data.reason ||
+
+            data.reflection ||
+
+            data.likedStories?.length ||
+
+            ["yes", "no"].includes(data.shareConsent)
+
+        ));
+    }
+
+    /* ========================================
+       A4 PDF 繪製工具
+       中文、粗體、視覺化卡片及自動分頁
+    ======================================== */
+
+    function writer(doc) {
+
+        const W = 1240;
+        const H = 1754;
+        const M = 90;
+        const CW = W - 2 * M;
+        const B = 1615;
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = W;
+        canvas.height = H;
+
+        const ctx = canvas.getContext("2d");
+
+        const brown = "#6c584c";
+        const green = "#65764c";
+        const muted = "#887768";
+
+        let y = M;
+        let pages = 0;
+        let active = false;
+        let chapter = "";
+
+        /* 字型 */
+
+        function font(size, bold = false) {
+
+            ctx.font =
+
+                `${bold ? "bold" : "normal"} ${size}px ` +
+
+                '"Chiron GoRound TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+        }
+
+        /* 圓角背景 */
+
+        function rounded(x, top, w, h, color, r = 20) {
+
+            ctx.fillStyle = color;
+
+            ctx.beginPath();
+
+            if (typeof ctx.roundRect === "function") {
+
+                ctx.roundRect(x, top, w, h, r);
+
+            } else {
+
+                ctx.rect(x, top, w, h);
+
+            }
+
+            ctx.fill();
+        }
+
+        /* ====================================
+           混合一般文字與粗體文字
+        ==================================== */
+
+        function wrap(value, width, size, bold = false) {
+
+            const runs = Array.isArray(value)
+
+                ? value
+
+                : [{
+                    text: String(value ?? ""),
+                    bold
+                }];
+
+            const lines = [[]];
+
+            let used = 0;
+
+            for (const run of runs) {
+
+                font(size, !!run.bold);
+
+                for (const char of String(run.text ?? "")) {
+
+                    if (char === "\n") {
+
+                        lines.push([]);
+
+                        used = 0;
+
+                        continue;
+                    }
+
+                    const w = ctx.measureText(char).width;
+
+                    if (
+                        used + w > width &&
+                        lines.at(-1).length
+                    ) {
+
+                        lines.push([]);
+
+                        used = 0;
+                    }
+
+                    const line = lines.at(-1);
+                    const last = line.at(-1);
+
+                    if (
+                        last &&
+                        last.bold === !!run.bold
+                    ) {
+
+                        last.text += char;
+                        last.width += w;
+
+                    } else {
+
+                        line.push({
+
+                            text: char,
+
+                            bold: !!run.bold,
+
+                            width: w
+
+                        });
+                    }
+
+                    used += w;
+                }
+            }
+
+            return lines;
+        }
+
+        function lineDraw(
+            line,
+            x,
+            baseline,
+            size,
+            color = brown
+        ) {
+
+            ctx.textAlign = "left";
+            ctx.fillStyle = color;
+
+            for (const run of line) {
+
+                font(size, run.bold);
+
+                ctx.fillText(
+                    run.text,
+                    x,
+                    baseline
+                );
+
+                x += run.width;
+            }
+        }
+
+        /* ====================================
+           完成目前頁面
+        ==================================== */
+
+        function finish() {
 
             if (!active) return;
 
-            ctx.fillStyle = "#887768";
+            font(20);
 
-            setFont(20);
-
+            ctx.fillStyle = muted;
             ctx.textAlign = "center";
 
             ctx.fillText(
 
                 "生命旅程中的決策輔助網  ｜  " +
-
                 (pages + 1),
 
-                WIDTH / 2,
+                W / 2,
 
-                HEIGHT - 55
+                H - 55
 
             );
 
-            ctx.textAlign = "left";
-
-            if (pages > 0) {
+            if (pages) {
 
                 doc.addPage(
                     "a4",
@@ -2302,226 +815,655 @@
             pages++;
 
             active = false;
-
         }
 
-        /* 頁面是否仍有空間 */
+        /* ====================================
+           開始新頁面
+        ==================================== */
 
-        function ensureSpace(height) {
+        function page(title = "") {
 
-            if (y + height > BOTTOM) {
+            finish();
 
-                finishPage();
+            chapter = title;
 
-                startPage(
-                    currentTitle
-                );
+            ctx.fillStyle = "#fffdf4";
 
-            }
+            ctx.fillRect(
+                0, 0, W, H
+            );
 
-        }
+            ctx.textBaseline = "alphabetic";
 
-        /* 長文字逐行跨頁 */
+            y = M;
 
-        function writeText(text, options = {}) {
+            active = true;
 
-            const size =
-                options.size || 28;
+            if (title) {
 
-            const weight =
-                options.weight || "normal";
+                font(38, true);
 
-            const color =
-                options.color || "#6c584c";
-
-            const lineHeight =
-                options.lineHeight || 45;
-
-            setFont(size, weight);
-
-            const lines =
-                wrap(text, CONTENT_WIDTH);
-
-            lines.forEach(line => {
-
-                ensureSpace(lineHeight);
-
-                ctx.fillStyle =
-                    color;
-
-                setFont(
-                    size,
-                    weight
-                );
-
+                ctx.fillStyle = green;
                 ctx.textAlign = "left";
 
                 ctx.fillText(
+                    title,
+                    M,
+                    y + 38,
+                    CW
+                );
+
+                y += 66;
+
+                ctx.fillStyle = "#d4c7aa";
+
+                ctx.fillRect(
+                    M,
+                    y,
+                    CW,
+                    2
+                );
+
+                y += 32;
+            }
+        }
+
+        /* 判斷剩餘空間 */
+
+        function ensure(height) {
+
+            if (y + height > B) {
+
+                page(chapter);
+
+            }
+        }
+
+        /* ====================================
+           文字輸出
+        ==================================== */
+
+        function text(value, opts = {}) {
+
+            const size = opts.size || 28;
+
+            const lh =
+                opts.lh || Math.ceil(size * 1.55);
+
+            const lines =
+                wrap(value, CW, size, !!opts.bold);
+
+            for (const line of lines) {
+
+                ensure(lh);
+
+                lineDraw(
 
                     line,
 
-                    MARGIN,
+                    M,
 
-                    y + size
+                    y + size,
+
+                    size,
+
+                    opts.color || brown
 
                 );
 
-                y += lineHeight;
+                y += lh;
+            }
 
-            });
-
+            y += opts.gap ?? 14;
         }
+
+        /* 小標題 */
 
         function heading(title) {
 
-            const size = 32;
-
-            setFont(size, "bold");
-
             const lines =
-                wrap(title, CONTENT_WIDTH);
+                wrap(title, CW, 32, true);
 
-            ensureSpace(
+            ensure(lines.length * 47 + 65);
 
-                lines.length * 49 + 100
+            text(title, {
 
-            );
-
-            writeText(title, {
-
-                size: size,
-
-                weight: "bold",
-
-                color: "#65764c",
-
-                lineHeight: 49
+                size: 32,
+                bold: true,
+                color: green,
+                lh: 47,
+                gap: 8
 
             });
-
-            y += 12;
-
         }
 
-        /* 等比例放入圖像 */
+        function field(title, value) {
 
-        function drawImage(
-            image,
-            maxHeight = 1050
+            if (!clean(value)) return;
+
+            heading(title);
+
+            text(value, { gap: 20 });
+        }
+
+        /* ====================================
+           圖片等比例呈現
+        ==================================== */
+
+        async function picture(
+            source,
+            label,
+            maxHeight = 1000
         ) {
-
-            const w =
-                image.naturalWidth || image.width;
-
-            const h =
-                image.naturalHeight || image.height;
-
-            if (!w || !h) {
-
-                throw new Error(
-                    "圖片尺寸錯誤"
-                );
-
-            }
-
-            const ratio = Math.min(
-
-                CONTENT_WIDTH / w,
-
-                maxHeight / h
-
-            );
-
-            const width =
-                w * ratio;
-
-            const height =
-                h * ratio;
-
-            ensureSpace(
-                height + 30
-            );
-
-            ctx.drawImage(
-
-                image,
-
-                (WIDTH - width) / 2,
-
-                y,
-
-                width,
-
-                height
-
-            );
-
-            y += height + 35;
-
-        }
-
-        /* 封面 */
-
-        async function cover() {
-
-            startPage("");
-
-            y = 180;
-
-            writeText(
-
-                "我的生命探索手冊",
-
-                {
-
-                    size: 57,
-
-                    weight: "bold",
-
-                    color: "#65764c",
-
-                    lineHeight: 88
-
-                }
-
-            );
-
-            y += 20;
-
-            writeText(
-
-                "生命旅程中的決策輔助網",
-
-                {
-
-                    size: 30,
-
-                    lineHeight: 50
-
-                }
-
-            );
-
-            y += 45;
 
             try {
 
-                const hero =
-                    await loadImage(
-                        "images/final.png"
-                    );
+                const image =
+                    await loadImage(source);
 
-                drawImage(hero, 650);
+                const iw =
+                    image.naturalWidth || image.width;
+
+                const ih =
+                    image.naturalHeight || image.height;
+
+                if (!iw || !ih) {
+
+                    throw new Error("圖片尺寸錯誤");
+
+                }
+
+                const ratio = Math.min(
+
+                    CW / iw,
+
+                    maxHeight / ih
+
+                );
+
+                const w = iw * ratio;
+                const h = ih * ratio;
+
+                ensure(h + 24);
+
+                ctx.drawImage(
+
+                    image,
+
+                    (W - w) / 2,
+
+                    y,
+
+                    w,
+
+                    h
+
+                );
+
+                y += h + 24;
+
+                return true;
 
             } catch (error) {
 
-                warnings.push("封面圖片");
+                warnings.push(label);
 
+                return false;
+            }
+        }
+
+        /* ====================================
+           視覺化摘要卡片
+           支援長文字自動跨頁
+        ==================================== */
+
+        function card(title, items) {
+
+            const rows = [];
+
+            for (const item of items.length
+                ? items
+                : [{ text: "尚未留下想法" }]) {
+
+                const lines = wrap(
+
+                    item.text,
+
+                    CW - 80,
+
+                    27,
+
+                    !!item.chip
+
+                );
+
+                lines.forEach(line => {
+
+                    rows.push({
+
+                        line,
+
+                        chip: !!item.chip
+
+                    });
+
+                });
             }
 
-            y += 60;
+            const h = 48;
+            const top = 82;
+            const bottom = 18;
 
-            writeText(
+            let i = 0;
+
+            while (i < rows.length) {
+
+                const label = i
+                    ? title + "（續）"
+                    : title;
+
+                const titleLines =
+                    wrap(label, CW - 66, 29, true);
+
+                const headH = Math.max(
+
+                    top,
+
+                    titleLines.length * 40 + 35
+
+                );
+
+                ensure(headH + h + bottom);
+
+                const n = Math.max(
+
+                    1,
+
+                    Math.min(
+
+                        rows.length - i,
+
+                        Math.floor(
+                            (B - y - headH - bottom) / h
+                        )
+
+                    )
+
+                );
+
+                const height =
+                    headH + n * h + bottom;
+
+                /* 卡片底色 */
+
+                rounded(
+
+                    M,
+
+                    y,
+
+                    CW,
+
+                    height,
+
+                    "#faf8ed"
+
+                );
+
+                /* 左側綠色識別線 */
+
+                ctx.fillStyle = items.length
+
+                    ? "#87986a"
+
+                    : "#cfc5b4";
+
+                ctx.fillRect(
+
+                    M,
+
+                    y + 15,
+
+                    7,
+
+                    height - 30
+
+                );
+
+                /* 卡片標題 */
+
+                titleLines.forEach((line, index) => {
+
+                    lineDraw(
+
+                        line,
+
+                        M + 30,
+
+                        y + 42 + index * 40,
+
+                        29,
+
+                        green
+
+                    );
+
+                });
+
+                /* 選擇與補充文字 */
+
+                for (let j = 0; j < n; j++) {
+
+                    const row = rows[i + j];
+
+                    const yy =
+                        y + headH + j * h;
+
+                    if (row.chip) {
+
+                        rounded(
+
+                            M + 27,
+
+                            yy,
+
+                            CW - 54,
+
+                            43,
+
+                            "#e6ebd9",
+
+                            13
+
+                        );
+
+                    }
+
+                    lineDraw(
+
+                        row.line,
+
+                        M + 38,
+
+                        yy + 31,
+
+                        27
+
+                    );
+                }
+
+                y += height + 20;
+
+                i += n;
+
+                if (i < rows.length) {
+
+                    page(chapter);
+
+                }
+            }
+        }
+
+        /* ====================================
+           醫療選擇雙欄圖
+           呈現原網站勾選樣式
+        ==================================== */
+
+        function medicalPair(values) {
+
+            const titles = [
+
+                "維持生命治療",
+
+                "人工營養及流體餵養"
+
+            ];
+
+            const gap = 20;
+
+            const width =
+                (CW - gap) / 2;
+
+            const options = MEDICAL_OPTIONS.concat(
+
+                values.filter(v =>
+                    v && !MEDICAL_OPTIONS.includes(v)
+                )
+
+            );
+
+            const heights = options.map(v => Math.max(
+
+                68,
+
+                wrap(v, width - 82, 25, true).length * 37 + 20
+
+            ));
+
+            const total =
+
+                94 +
+
+                heights.reduce((a, b) => a + b, 0) +
+
+                48;
+
+            ensure(total + 20);
+
+            for (let c = 0; c < 2; c++) {
+
+                const x =
+                    M + c * (width + gap);
+
+                rounded(
+
+                    x,
+
+                    y,
+
+                    width,
+
+                    total,
+
+                    "#f5f5e8"
+
+                );
+
+                font(29, true);
+
+                ctx.textAlign = "left";
+
+                ctx.fillStyle = green;
+
+                ctx.fillText(
+
+                    titles[c],
+
+                    x + 23,
+
+                    y + 47,
+
+                    width - 46
+
+                );
+
+                let yy = y + 72;
+
+                options.forEach((option, i) => {
+
+                    const chosen =
+                        values[c] === option;
+
+                    /* 選項背景 */
+
+                    rounded(
+
+                        x + 14,
+
+                        yy,
+
+                        width - 28,
+
+                        heights[i] - 7,
+
+                        chosen ? "#dce7cb" : "#eee8da",
+
+                        13
+
+                    );
+
+                    /* 單選圓圈 */
+
+                    ctx.strokeStyle = chosen
+
+                        ? green
+
+                        : "#a89b8c";
+
+                    ctx.lineWidth = 2;
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+
+                        x + 42,
+
+                        yy + 27,
+
+                        12,
+
+                        0,
+
+                        Math.PI * 2
+
+                    );
+
+                    ctx.stroke();
+
+                    /* 已選取圓點 */
+
+                    if (chosen) {
+
+                        ctx.fillStyle = green;
+
+                        ctx.beginPath();
+
+                        ctx.arc(
+
+                            x + 42,
+
+                            yy + 27,
+
+                            7,
+
+                            0,
+
+                            Math.PI * 2
+
+                        );
+
+                        ctx.fill();
+                    }
+
+                    wrap(
+
+                        option,
+
+                        width - 82,
+
+                        25,
+
+                        chosen
+
+                    ).forEach((line, j) => {
+
+                        lineDraw(
+
+                            line,
+
+                            x + 66,
+
+                            yy + 32 + j * 37,
+
+                            25
+
+                        );
+
+                    });
+
+                    yy += heights[i];
+
+                });
+
+                if (!values[c]) {
+
+                    font(23);
+
+                    ctx.fillStyle = muted;
+
+                    ctx.textAlign = "left";
+
+                    ctx.fillText(
+
+                        "尚未選擇",
+
+                        x + 24,
+
+                        yy + 30
+
+                    );
+
+                }
+            }
+
+            y += total + 22;
+        }
+
+        /* ====================================
+           個人專屬手冊封面
+        ==================================== */
+
+        async function cover(title) {
+
+            page();
+
+            y = 180;
+
+            text(title, {
+
+                size: 55,
+
+                bold: true,
+
+                color: green,
+
+                lh: 79,
+
+                gap: 20
+
+            });
+
+            text("生命旅程中的決策輔助網", {
+
+                size: 30,
+
+                gap: 48
+
+            });
+
+            await picture(
+
+                "images/final.png",
+
+                "封面圖片",
+
+                590
+
+            );
+
+            y += 35;
+
+            text(
 
                 "回望生命，珍惜關係，為未來留下準備。",
 
@@ -2529,31 +1471,27 @@
 
                     size: 31,
 
-                    lineHeight: 52
+                    gap: 25
 
                 }
 
             );
 
-            y += 40;
+            text(
 
-            writeText(
-
-                "手冊產生日期：" + getDate(),
+                "手冊產生日期：" + date(),
 
                 {
 
-                    size: 26,
+                    size: 25,
 
-                    lineHeight: 44
+                    gap: 40
 
                 }
 
             );
 
-            y += 70;
-
-            writeText(
+            text(
 
                 "本手冊為個人生命探索紀錄，僅供個人回顧與醫療溝通參考，並非正式預立醫療決定或具法律效力的醫療文件。",
 
@@ -2561,133 +1499,1087 @@
 
                     size: 23,
 
-                    color: "#887768",
+                    color: muted,
 
-                    lineHeight: 38
+                    gap: 0
 
                 }
 
             );
 
-            finishPage();
-
+            finish();
         }
 
-        /* 各章節 */
+        /* ====================================
+           手冊結語
+        ==================================== */
 
-        async function chapter(chapterData) {
+        async function closing() {
 
-            startPage(
-                chapterData.title
+            page("生命持續生長，故事仍在延續");
+
+            text(
+
+                "每一段走過的經歷、每一份珍惜的關係，以及每一次用心的選擇，都像生命樹上的年輪，記錄著我們走到今天的樣子。",
+
+                { gap: 24 }
+
             );
 
-            for (const block of chapterData.blocks) {
+            text(
 
-                if (block.type === "text") {
+                "這本手冊收藏的是此刻的自己，以及對未來的一份期待。生命中的想法與心願，可能隨著時間、經驗與關係而改變。你不需要一次找到所有答案，也可以在不同時刻重新回望、慢慢整理。",
 
-                    heading(block.title);
+                { gap: 24 }
 
-                    writeText(
+            );
 
-                        block.text,
+            text(
 
-                        {
+                "願你在未來的日子裡，能夠珍惜所愛，照顧自己，並在重要時刻，讓心中的想法被理解、被尊重。",
 
-                            size: 27,
+                { gap: 35 }
 
-                            lineHeight: 44
+            );
 
-                        }
+            await picture(
 
-                    );
+                "images/final.png",
 
-                    y += 25;
+                "結語圖片",
 
-                }
+                540
 
-                if (block.type === "image") {
+            );
 
-                    try {
+            text(
 
-                        const image =
-                            await loadImage(
-                                block.source
-                            );
+                "謝謝你，願意為自己的生命留下一份溫柔的準備。",
 
-                        /* 避免圖片標題與圖片分頁 */
+                {
 
-                        const ratio = Math.min(
+                    bold: true,
 
-                            CONTENT_WIDTH /
-                            image.naturalWidth,
+                    color: green,
 
-                            1050 /
-                            image.naturalHeight
-
-                        );
-
-                        ensureSpace(
-
-                            image.naturalHeight *
-                            ratio + 100
-
-                        );
-
-                        heading(block.title);
-
-                        drawImage(image);
-
-                    } catch (error) {
-
-                        warnings.push(
-                            block.title
-                        );
-
-                        heading(block.title);
-
-                        writeText(
-
-                            "此圖像未能匯出，相關文字紀錄仍保留。",
-
-                            {
-
-                                size: 25,
-
-                                color: "#887768"
-
-                            }
-
-                        );
-
-                    }
+                    size: 29
 
                 }
 
-            }
+            );
 
-            finishPage();
-
+            finish();
         }
 
         return {
 
+            page,
+
+            finish,
+
+            text,
+
+            heading,
+
+            field,
+
+            picture,
+
+            card,
+
+            medicalPair,
+
             cover,
 
-            chapter,
-
-            finishPage
+            closing
 
         };
-
     }
 
     /* ========================================
-       十四、產生完整PDF
+       生命軌跡備用繪圖
+       缺少原始圖像時才使用
+    ======================================== */
+
+    function redrawTrajectory(rows, currentAge) {
+
+        const pts = rows
+
+            .filter(r =>
+                r.age !== null &&
+                r.score !== null
+            )
+
+            .sort((a, b) => a.age - b.age);
+
+        if (!pts.length) return "";
+
+        const c = document.createElement("canvas");
+
+        c.width = 1100;
+        c.height = 600;
+
+        const g = c.getContext("2d");
+
+        const l = 78;
+        const r = 1060;
+        const t = 65;
+        const b = 520;
+
+        const X = age =>
+            l + age / 120 * (r - l);
+
+        const Y = score =>
+            b - score / 100 * (b - t);
+
+        g.fillStyle = "#fffdf0";
+
+        g.fillRect(0, 0, 1100, 600);
+
+        /* 50～100 分 */
+
+        g.fillStyle = "#f0f4e9";
+
+        g.fillRect(
+            l, t, r - l, Y(50) - t
+        );
+
+        /* 0～50 分 */
+
+        g.fillStyle = "#f8eee6";
+
+        g.fillRect(
+            l, Y(50), r - l, b - Y(50)
+        );
+
+        g.font = "22px sans-serif";
+
+        g.fillStyle = "#6c584c";
+
+        g.textAlign = "left";
+
+        g.fillText(
+            "整體幸福感受分數",
+            l,
+            32
+        );
+
+        /* 幸福感分數格線 */
+
+        for (let s = 0; s <= 100; s += 25) {
+
+            g.strokeStyle = s === 50
+
+                ? "#87986a"
+
+                : "#d8d4c7";
+
+            g.setLineDash(
+
+                s === 50 ? [7, 5] : [3, 4]
+
+            );
+
+            g.beginPath();
+
+            g.moveTo(l, Y(s));
+
+            g.lineTo(r, Y(s));
+
+            g.stroke();
+
+            g.textAlign = "right";
+
+            g.fillText(
+
+                String(s),
+
+                l - 8,
+
+                Y(s) + 7
+
+            );
+        }
+
+        g.setLineDash([]);
+
+        /* 年齡刻度 */
+
+        for (let a = 0; a <= 120; a += 10) {
+
+            g.textAlign = "center";
+
+            g.fillText(
+
+                String(a),
+
+                X(a),
+
+                b + 31
+
+            );
+        }
+
+        g.textAlign = "right";
+
+        g.fillText(
+            "未來／年齡",
+            r,
+            b + 65
+        );
+
+        /* 現在年齡 */
+
+        const now =
+            number(currentAge, 120);
+
+        if (now !== null) {
+
+            g.strokeStyle = "#87986a";
+
+            g.setLineDash([6, 5]);
+
+            g.beginPath();
+
+            g.moveTo(X(now), t);
+
+            g.lineTo(X(now), b);
+
+            g.stroke();
+
+            g.setLineDash([]);
+
+            g.textAlign = "center";
+
+            g.fillText(
+
+                "現在 " + now + "歲",
+
+                Math.min(
+                    r - 60,
+                    Math.max(l + 60, X(now))
+                ),
+
+                t - 9
+
+            );
+        }
+
+        /* 生命軌跡連線 */
+
+        function segment(a, b, dash) {
+
+            g.strokeStyle = "#a98467";
+
+            g.lineWidth = 3;
+
+            g.setLineDash(
+
+                dash ? [8, 6] : []
+
+            );
+
+            g.beginPath();
+
+            g.moveTo(X(a.age), Y(a.score));
+
+            g.lineTo(X(b.age), Y(b.score));
+
+            g.stroke();
+
+            g.setLineDash([]);
+        }
+
+        for (let i = 1; i < pts.length; i++) {
+
+            const a = pts[i - 1];
+
+            const z = pts[i];
+
+            if (
+                now !== null &&
+                a.age < now &&
+                z.age > now
+            ) {
+
+                const m = {
+
+                    age: now,
+
+                    score:
+
+                        a.score +
+
+                        (z.score - a.score) *
+
+                        (now - a.age) /
+
+                        (z.age - a.age)
+
+                };
+
+                segment(a, m, false);
+
+                segment(m, z, true);
+
+            } else {
+
+                segment(
+
+                    a,
+
+                    z,
+
+                    now !== null &&
+                    a.age >= now &&
+                    z.age > now
+
+                );
+            }
+        }
+
+        /* 生命事件節點 */
+
+        pts.forEach(p => {
+
+            g.fillStyle = "#a98467";
+
+            g.beginPath();
+
+            g.arc(
+
+                X(p.age),
+
+                Y(p.score),
+
+                12,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            g.fill();
+
+            g.fillStyle = "#ffffff";
+
+            g.font = "bold 13px sans-serif";
+
+            g.textAlign = "center";
+
+            g.fillText(
+
+                String(p.index),
+
+                X(p.age),
+
+                Y(p.score) + 4
+
+            );
+
+        });
+
+        return c.toDataURL("image/png");
+    }
+
+    /* ========================================
+       第一章：我的生命軌跡
+    ======================================== */
+
+    async function trajectory(w, data) {
+
+        const rows = trajectoryRows(data);
+
+        if (
+
+            !data ||
+
+            (
+
+                !rows.length &&
+
+                !clean(data.futureGoal) &&
+
+                !clean(data.userName || data.nickname) &&
+
+                number(data.currentAge, 120) === null
+
+            )
+
+        ) return;
+
+        w.page("我的生命軌跡");
+
+        const age =
+            number(data.currentAge, 120);
+
+        if (age !== null) {
+
+            w.text(
+
+                "目前年齡：" + age + "歲",
+
+                { size: 25 }
+
+            );
+        }
+
+        /* 優先使用原本的生命軌跡圖片 */
+
+        if (rows.some(r =>
+            r.age !== null &&
+            r.score !== null
+        )) {
+
+            let ok = false;
+
+            if (clean(data.imageData)) {
+
+                ok = await w.picture(
+
+                    data.imageData,
+
+                    "生命軌跡圖",
+
+                    800
+
+                );
+            }
+
+            if (!ok) {
+
+                const image = redrawTrajectory(
+
+                    rows,
+
+                    data.currentAge
+
+                );
+
+                if (image) {
+
+                    ok = await w.picture(
+
+                        image,
+
+                        "生命軌跡備用圖",
+
+                        800
+
+                    );
+
+                }
+            }
+
+            if (!ok) {
+
+                w.text(
+
+                    "圖像未能匯出，原有紀錄如下。",
+
+                    { color: "#887768" }
+
+                );
+            }
+        }
+
+        /* 
+           重要生命時刻只保留一次。
+           用簡潔方式呈現完整事件，
+           不再重複列出 eventRows 等系統資料。
+        */
+
+        if (rows.length) {
+
+            w.heading("重要生命時刻");
+
+            rows.forEach(r => {
+
+                const ageText =
+
+                    r.age === null
+
+                        ? "未填年齡"
+
+                        : r.age + "歲";
+
+                const scoreText =
+
+                    r.score === null
+
+                        ? "未填分數"
+
+                        : r.score + "分";
+
+                w.text(
+
+                    [
+
+                        {
+
+                            text:
+
+                                r.index + ". " +
+
+                                ageText + "｜" +
+
+                                scoreText + "｜",
+
+                            bold: true
+
+                        },
+
+                        {
+
+                            text:
+
+                                r.event ||
+
+                                "未填寫事件"
+
+                        }
+
+                    ],
+
+                    {
+
+                        size: 27,
+
+                        gap: 9
+
+                    }
+
+                );
+
+            });
+        }
+
+        w.field(
+
+            "我希望未來……",
+
+            data.futureGoal
+
+        );
+
+        w.finish();
+    }
+
+    /* ========================================
+       第二章：我的醫療選擇
+    ======================================== */
+
+    async function medical(w, data) {
+
+        const a = medicalAnswers(data);
+
+        if (
+            !a.general.some(Boolean) &&
+            !a.scenarios.length
+        ) return;
+
+        w.page("我的醫療選擇");
+
+        w.heading("整體醫療選擇");
+
+        /* 左右雙欄視覺化選擇 */
+
+        w.medicalPair(a.general);
+
+        /* 不同臨床情境的額外選擇 */
+
+        if (a.scenarios.length) {
+
+            w.heading("不同臨床情境的個別選擇");
+
+            w.text(
+
+                "以下僅呈現您另外留下的選擇，未單獨選擇的項目不代入整體答案。",
+
+                {
+
+                    size: 24,
+
+                    color: "#887768"
+
+                }
+
+            );
+
+            a.scenarios.forEach(s => {
+
+                w.card(
+
+                    SCENARIOS[s.id] ||
+
+                    clean(s.title) ||
+
+                    "其他情境",
+
+                    [
+
+                        {
+
+                            text:
+
+                                "維持生命治療：" +
+
+                                (
+
+                                    clean(s.lifeTreatment) ||
+
+                                    "未單獨選擇"
+
+                                ),
+
+                            chip: !!clean(s.lifeTreatment)
+
+                        },
+
+                        {
+
+                            text:
+
+                                "人工營養及流體餵養：" +
+
+                                (
+
+                                    clean(s.nutrition) ||
+
+                                    "未單獨選擇"
+
+                                ),
+
+                            chip: !!clean(s.nutrition)
+
+                        }
+
+                    ]
+
+                );
+
+            });
+        }
+
+        w.finish();
+    }
+
+    /* ========================================
+       第三章：我的重要關係
+    ======================================== */
+
+    async function relationships(w, data) {
+
+        if (!data) return;
+
+        const zones =
+            data.zones || {};
+
+        const selected = RELATIONS.flatMap(
+
+            ([key]) => list(zones[key])
+
+        );
+
+        const note =
+            clean(data.farewellNote);
+
+        const unused = list(data.customCards)
+
+            .filter(v => !selected.includes(v));
+
+        if (
+            !selected.length &&
+            !note &&
+            !unused.length
+        ) return;
+
+        /* 第一頁：重要關係同心圓 */
+
+        const image =
+
+            clean(data.diagramSvg) ||
+
+            clean(data.imageData);
+
+        if (image && selected.length) {
+
+            w.page("我的重要關係同心圓");
+
+            const ok = await w.picture(
+
+                image,
+
+                "重要關係同心圓",
+
+                1340
+
+            );
+
+            if (!ok) {
+
+                w.text(
+
+                    "同心圓圖像未能匯出，下一頁保留完整關係探索紀錄。"
+
+                );
+            }
+
+            w.finish();
+        }
+
+        /* 第二頁開始：完整敘述句 */
+
+        w.page("我的重要關係");
+
+        RELATIONS.forEach(
+
+            ([key, title, prefix, suffix]) => {
+
+                const values =
+                    list(zones[key]);
+
+                w.heading(title);
+
+                if (values.length) {
+
+                    w.text(
+
+                        [
+
+                            { text: prefix },
+
+                            {
+
+                                text: values.join("、"),
+
+                                bold: true
+
+                            },
+
+                            { text: suffix }
+
+                        ],
+
+                        { gap: 30 }
+
+                    );
+
+                } else {
+
+                    w.text(
+
+                        "尚未留下想法。",
+
+                        {
+
+                            color: "#887768",
+
+                            gap: 22
+
+                        }
+
+                    );
+                }
+
+            }
+
+        );
+
+        w.field(
+
+            "關於最後告別的補充想法",
+
+            note
+
+        );
+
+        /* 保留使用者自行新增但未選入的關係 */
+
+        if (unused.length) {
+
+            w.field(
+
+                "自行新增的其他關係（尚未選入同心圓）",
+
+                unused.join("、")
+
+            );
+
+        }
+
+        w.finish();
+    }
+
+    /* ========================================
+       第四章：生命樹狀態與生命故事
+
+       不匯出九宮格分析代碼、
+       分數次數或同分決勝資料
+    ======================================== */
+
+    async function story(w, data) {
+
+        if (!storyHasData(data)) return;
+
+        const stage = clean(
+
+            data.matrix?.stage ||
+
+            data.result_stage
+
+        );
+
+        const stageInfo = STAGES[stage];
+
+        const answers =
+            quizRecords(data);
+
+        w.page("我的生命樹狀態與生命故事");
+
+        /* 生命樹狀態與圖片 */
+
+        if (
+            stageInfo &&
+            data.quizCompleted !== false
+        ) {
+
+            w.heading(
+
+                stage + "｜" + stageInfo[1]
+
+            );
+
+            await w.picture(
+
+                stageInfo[0],
+
+                "生命樹狀態圖片",
+
+                430
+
+            );
+
+            w.text(
+
+                stageInfo[2],
+
+                {
+
+                    size: 26,
+
+                    gap: 20
+
+                }
+
+            );
+
+        } else if (
+
+            answers.some(q => q.answer)
+
+        ) {
+
+            w.text(
+
+                "尚未完成生命樹探索測驗，以下保留目前的回答。",
+
+                { color: "#887768" }
+
+            );
+        }
+
+        /* 六題測驗與個人答案 */
+
+        if (answers.some(q => q.answer)) {
+
+            w.heading("六題生命樹探索");
+
+            answers.forEach((q, i) => {
+
+                w.card(
+
+                    "Q" + (i + 1) + "｜" + q.question,
+
+                    [
+
+                        {
+
+                            text: q.answer || "未作答",
+
+                            chip: !!q.answer
+
+                        }
+
+                    ]
+
+                );
+
+            });
+        }
+
+        /* 個人生命故事 */
+
+        w.field(
+
+            "我的故事暱稱",
+
+            data.nickname
+
+        );
+
+        if (
+
+            Array.isArray(data.likedStories) &&
+
+            data.likedStories.length
+
+        ) {
+
+            const liked = data.likedStories
+
+                .map(s =>
+
+                    [
+
+                        clean(s?.reason),
+
+                        clean(s?.nickname)
+
+                    ]
+
+                    .filter(Boolean)
+
+                    .join("｜")
+
+                )
+
+                .filter(Boolean);
+
+            if (liked.length) {
+
+                w.card(
+
+                    "觸動我的 ACP 生命故事",
+
+                    liked.map(v => ({
+
+                        text: v,
+
+                        chip: true
+
+                    }))
+
+                );
+
+            }
+        }
+
+        w.field(
+
+            "故事中最觸動我的部分",
+
+            data.resonance
+
+        );
+
+        w.field(
+
+            "我願意思索預立醫療的原因",
+
+            data.reason
+
+        );
+
+        w.field(
+
+            "我為自己留下的一句話",
+
+            data.reflection
+
+        );
+
+        /* 公開分享意願 */
+
+        if (
+
+            ["yes", "no"].includes(data.shareConsent) ||
+
+            data.nickname ||
+
+            data.reason ||
+
+            data.reflection
+
+        ) {
+
+            w.field(
+
+                "生命故事公開分享意願",
+
+                data.shareConsent === "yes"
+
+                    ? "願意在提供研究紀錄後，經研究團隊去識別化處理，公開分享預立醫療思索原因及留給自己的一句話。"
+
+                    : data.shareConsent === "no"
+
+                        ? "不願意公開分享上述生命故事。"
+
+                        : "尚未選擇，不視為同意公開。"
+
+            );
+
+        }
+
+        w.finish();
+    }
+
+    /* ========================================
+       第五章：我的未來準備
+       五大主題視覺化摘要卡片
+    ======================================== */
+
+    async function future(w, data) {
+
+        if (!data) return;
+
+        const sections = FUTURE_TOPICS.map(
+
+            ([key, title]) => [
+
+                title,
+
+                futureItems(data, key)
+
+            ]
+
+        );
+
+        if (
+
+            !sections.some(([, items]) => items.length)
+
+        ) return;
+
+        w.page("我的未來準備");
+
+        sections.forEach(([title, items]) => {
+
+            w.card(title, items);
+
+        });
+
+        w.finish();
+    }
+
+    /* ========================================
+       產生完整 PDF 手冊
     ======================================== */
 
     async function generatePdf() {
 
-        if (isGenerating) return;
+        if (busy) return;
 
         if (!window.jspdf?.jsPDF) {
 
@@ -2700,7 +2592,6 @@
             );
 
             return;
-
         }
 
         if (!window.LifeStorage) {
@@ -2714,17 +2605,15 @@
             );
 
             return;
-
         }
 
         releasePdf();
 
-        isGenerating = true;
+        busy = true;
 
         warnings = [];
 
-        const currentGeneration =
-            ++generationNumber;
+        const token = ++generation;
 
         updateButtons();
 
@@ -2740,20 +2629,103 @@
 
                     document.fonts.ready,
 
-                    new Promise(resolve => {
-
-                        setTimeout(resolve, 5000);
-
-                    })
+                    new Promise(r => setTimeout(r, 5000))
 
                 ]);
-
             }
 
-            const chapters =
-                buildChapters();
+            /* 讀取所有個人探索紀錄 */
 
-            if (!chapters.length) {
+            const d = {};
+
+            [
+
+                "p5",
+
+                "p2",
+
+                "p4",
+
+                "p6",
+
+                "p7"
+
+            ].forEach(k => {
+
+                d[k] = getData(k);
+
+            });
+
+            /* 判斷各章節是否有內容 */
+
+            const has5 = !!(
+
+                d.p5 &&
+
+                (
+
+                    trajectoryRows(d.p5).length ||
+
+                    clean(d.p5.futureGoal) ||
+
+                    clean(d.p5.userName || d.p5.nickname) ||
+
+                    number(d.p5.currentAge, 120) !== null
+
+                )
+
+            );
+
+            const a = medicalAnswers(d.p2);
+
+            const has2 =
+
+                a.general.some(Boolean) ||
+
+                a.scenarios.length;
+
+            const has4 = !!(
+
+                d.p4 &&
+
+                (
+
+                    RELATIONS.some(
+
+                        ([k]) => list(d.p4.zones?.[k]).length
+
+                    ) ||
+
+                    clean(d.p4.farewellNote) ||
+
+                    list(d.p4.customCards).length
+
+                )
+
+            );
+
+            const has6 =
+                storyHasData(d.p6);
+
+            const has7 = FUTURE_TOPICS.some(
+
+                ([k]) => futureItems(d.p7, k).length
+
+            );
+
+            if (
+
+                !has5 &&
+
+                !has2 &&
+
+                !has4 &&
+
+                !has6 &&
+
+                !has7
+
+            ) {
 
                 showStatus(
 
@@ -2764,89 +2736,137 @@
                 );
 
                 return;
-
             }
 
-            const { jsPDF } =
-                window.jspdf;
+            /* ====================================
+               從 P5 自動擷取使用者暱稱
+            ==================================== */
 
-            const doc =
-                new jsPDF({
+            const name =
 
-                    orientation: "portrait",
+                clean(d.p5?.userName) ||
 
-                    unit: "mm",
+                clean(d.p5?.nickname);
 
-                    format: "a4",
+            const displayName =
 
-                    compress: true
+                Array.from(name).length > 60
 
-                });
+                    ? Array.from(name).slice(0, 60).join("") + "…"
+
+                    : name;
+
+            const title = displayName
+
+                ? displayName + "的生命探索手冊"
+
+                : "我的生命探索手冊";
+
+            /* 建立 PDF */
+
+            const doc = new window.jspdf.jsPDF({
+
+                orientation: "portrait",
+
+                unit: "mm",
+
+                format: "a4",
+
+                compress: true
+
+            });
 
             doc.setProperties({
 
-                title: "My Life Exploration Handbook",
+                title: title,
 
                 subject: "Personal Life Exploration"
 
             });
 
-            const writer =
-                createPdfWriter(doc);
+            const w = writer(doc);
 
-            await writer.cover();
+            /* 封面 */
 
-            /* 全部章節依序匯出 */
+            await w.cover(title);
 
-            for (const chapter of chapters) {
+            /* 依照生命旅程順序匯出 */
 
-                if (
+            const sections = [
 
-                    currentGeneration !==
+                [
+                    has5,
+                    "生命軌跡",
+                    trajectory,
+                    d.p5
+                ],
 
-                    generationNumber
+                [
+                    has2,
+                    "醫療選擇",
+                    medical,
+                    d.p2
+                ],
 
-                ) {
+                [
+                    has4,
+                    "重要關係",
+                    relationships,
+                    d.p4
+                ],
 
-                    throw new Error(
-                        "RECORD_CHANGED"
-                    );
+                [
+                    has6,
+                    "生命樹狀態與故事",
+                    story,
+                    d.p6
+                ],
+
+                [
+                    has7,
+                    "未來準備",
+                    future,
+                    d.p7
+                ]
+
+            ];
+
+            for (const [has, title, fn, data] of sections) {
+
+                if (!has) continue;
+
+                if (token !== generation) {
+
+                    throw new Error("RECORD_CHANGED");
 
                 }
 
                 showStatus(
 
-                    "正在整理：" +
-
-                    chapter.title
+                    "正在整理：" + title
 
                 );
 
-                await new Promise(resolve => {
+                await new Promise(
 
-                    setTimeout(resolve, 0);
+                    r => setTimeout(r, 0)
 
-                });
-
-                await writer.chapter(
-                    chapter
                 );
+
+                await fn(w, data);
+            }
+
+            /* 結語 */
+
+            await w.closing();
+
+            if (token !== generation) {
+
+                throw new Error("RECORD_CHANGED");
 
             }
 
-            if (
-
-                currentGeneration !==
-
-                generationNumber
-
-            ) {
-
-                throw new Error(
-                    "RECORD_CHANGED"
-                );
-
-            }
+            /* 產出 PDF */
 
             pdfBlob =
                 doc.output("blob");
@@ -2854,15 +2874,24 @@
             pdfUrl =
                 URL.createObjectURL(pdfBlob);
 
+            pdfTitle = title;
+
+            /* 個人專屬 PDF 檔名 */
+
             pdfFilename =
 
-                "我的生命探索手冊_" +
+                title.replace(
+                    /[\\/:*?"<>|\x00-\x1f]/g,
+                    "_"
+                ) +
 
-                getDate().replace(/[\/]/g, "-") +
+                "_" +
+
+                date().replace(/\//g, "-") +
 
                 ".pdf";
 
-            let message =
+            showStatus(
 
                 "✓ 你的生命探索手冊已完成！\n" +
 
@@ -2870,21 +2899,23 @@
 
                 doc.getNumberOfPages() +
 
-                " 頁，現在可以下載或分享。";
+                " 頁，現在可以下載或分享。" +
 
-            if (warnings.length) {
+                (
 
-                message +=
+                    warnings.length
 
-                    "\n未能匯出的圖片：" +
+                        ? "\n部分圖片載入未成功：" +
 
-                    warnings.join("、");
+                            [...new Set(warnings)].join("、")
 
-            }
+                        : ""
 
-            showStatus(message);
+                )
 
-            /* 完成P9探索紀錄 */
+            );
+
+            /* 更新探索進度 */
 
             try {
 
@@ -2892,13 +2923,7 @@
 
             } catch (error) {
 
-                console.warn(
-
-                    "探索進度未更新。",
-
-                    error
-
-                );
+                console.warn(error);
 
             }
 
@@ -2922,38 +2947,30 @@
 
         } finally {
 
-            isGenerating = false;
+            busy = false;
 
             $("generatePdfBtn").textContent =
 
                 "產生我的 PDF 手冊";
 
             updateButtons();
-
         }
-
     }
 
     /* ========================================
-       十五、下載PDF
+       下載 PDF
     ======================================== */
 
     function downloadPdf() {
 
-        if (!pdfBlob || !pdfUrl) {
-
-            return;
-
-        }
+        if (!pdfBlob || !pdfUrl) return;
 
         const link =
             document.createElement("a");
 
-        link.href =
-            pdfUrl;
+        link.href = pdfUrl;
 
-        link.download =
-            pdfFilename;
+        link.download = pdfFilename;
 
         document.body.appendChild(link);
 
@@ -2966,11 +2983,10 @@
             "已啟動PDF下載，請確認手冊已儲存至你的裝置。"
 
         );
-
     }
 
     /* ========================================
-       十六、分享PDF
+       分享 PDF 至 LINE／Email
     ======================================== */
 
     async function sharePdf() {
@@ -2994,29 +3010,25 @@
             );
 
             return;
-
         }
 
         try {
 
-            const file =
-                new File(
+            const file = new File(
 
-                    [pdfBlob],
+                [pdfBlob],
 
-                    pdfFilename,
+                pdfFilename,
 
-                    {
-                        type: "application/pdf"
-                    }
+                { type: "application/pdf" }
 
-                );
+            );
 
-            if (
-                !navigator.canShare({
-                    files: [file]
-                })
-            ) {
+            if (!navigator.canShare({
+
+                files: [file]
+
+            })) {
 
                 showStatus(
 
@@ -3025,14 +3037,13 @@
                 );
 
                 return;
-
             }
 
             await navigator.share({
 
                 files: [file],
 
-                title: "我的生命探索手冊"
+                title: pdfTitle
 
             });
 
@@ -3044,82 +3055,61 @@
 
         } catch (error) {
 
-            if (
-                error.name === "AbortError"
-            ) {
+            if (error.name !== "AbortError") {
 
-                return;
+                showStatus(
+
+                    "目前無法直接分享，請下載PDF後自行傳送。",
+
+                    true
+
+                );
 
             }
-
-            showStatus(
-
-                "目前無法直接分享，請下載PDF後自行傳送。",
-
-                true
-
-            );
-
         }
-
     }
 
     /* ========================================
-       十七、清除個人紀錄
+       清除個人探索紀錄
     ======================================== */
 
     function clearAllRecords() {
 
-        if (isGenerating) return;
+        if (busy) return;
 
-        const confirmed = window.confirm(
+        if (!window.confirm(
 
             "確定清除所有個人探索紀錄嗎？\n\n" +
 
             "清除後無法復原，請先確認你的PDF手冊已成功保存。"
 
-        );
-
-        if (!confirmed) return;
+        )) return;
 
         try {
 
-            if (!window.LifeStorage) {
+            if (
 
-                throw new Error(
-                    "儲存系統尚未載入"
-                );
+                !window.LifeStorage ||
 
-            }
+                LifeStorage.clearAll() === false
 
-            const success =
-                LifeStorage.clearAll();
+            ) {
 
-            if (success === false) {
-
-                throw new Error(
-                    "清除失敗"
-                );
+                throw new Error("清除失敗");
 
             }
 
             if (
 
                 Object.keys(
-
                     LifeStorage.getAll() || {}
-
-                ).length > 0
+                ).length
 
             ) {
 
-                throw new Error(
-                    "紀錄尚未完全清除"
-                );
+                throw new Error("紀錄尚未完全清除");
 
             }
-
-            /* 已知舊版暫存紀錄 */
 
             [
 
@@ -3129,13 +3119,13 @@
 
                 "futurePreparationFormData"
 
-            ].forEach(key => {
+            ].forEach(k => {
 
-                localStorage.removeItem(key);
+                localStorage.removeItem(k);
 
             });
 
-            generationNumber++;
+            generation++;
 
             releasePdf();
 
@@ -3147,13 +3137,13 @@
 
                 "已清除本機個人探索紀錄。";
 
-            /* 重新載入以更新全站進度 */
+            setTimeout(
 
-            setTimeout(() => {
+                () => window.location.reload(),
 
-                window.location.reload();
+                700
 
-            }, 700);
+            );
 
         } catch (error) {
 
@@ -3164,11 +3154,10 @@
                 "清除未完成，請檢查瀏覽器設定。";
 
         }
-
     }
 
     /* ========================================
-       十八、初始化
+       初始化
     ======================================== */
 
     function initPage() {
@@ -3207,66 +3196,60 @@
 
         updateButtons();
 
-        /* 從其他頁面返回時，
-           避免繼續使用舊版PDF */
+        /* 從其他頁面返回時重新產出手冊 */
 
-        window.addEventListener(
-            "pageshow",
-            event => {
+        window.addEventListener("pageshow", event => {
 
-                if (event.persisted) {
+            if (event.persisted) {
 
-                    generationNumber++;
+                generation++;
 
-                    releasePdf();
+                releasePdf();
 
-                    updateButtons();
+                updateButtons();
 
-                    showStatus("");
-
-                }
+                showStatus("");
 
             }
-        );
 
-        /* 其他分頁更新資料時 */
+        });
 
-        window.addEventListener(
-            "storage",
-            event => {
+        /* 其他瀏覽器分頁更新資料 */
 
-                if (
-                    event.storageArea === localStorage &&
-                    (
-                        event.key === "lifeTreeJourney_v1" ||
-                        event.key === null
-                    )
-                ) {
+        window.addEventListener("storage", event => {
 
-                    generationNumber++;
+            if (
 
-                    releasePdf();
+                event.storageArea === localStorage &&
 
-                    updateButtons();
+                (
 
-                    showStatus(
+                    event.key === "lifeTreeJourney_v1" ||
 
-                        "探索紀錄已更新，請重新產生手冊。"
+                    event.key === null
 
-                    );
+                )
 
-                }
+            ) {
+
+                generation++;
+
+                releasePdf();
+
+                updateButtons();
+
+                showStatus(
+
+                    "探索紀錄已更新，請重新產生手冊。"
+
+                );
 
             }
-        );
 
+        });
     }
 
-    if (
-
-        document.readyState === "loading"
-
-    ) {
+    if (document.readyState === "loading") {
 
         document.addEventListener(
 

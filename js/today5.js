@@ -1,5 +1,11 @@
 /* ========================================
-   P5｜畫畫生命軌跡・第三版
+   P5｜畫畫生命軌跡
+   第三版測試修正版
+
+   整體幸福感受分數 0～100
+   50 分中間基準線
+   幸福感區間背景
+   保留原有暫存與 PDF 資料格式
 ======================================== */
 
 const canvas = document.getElementById("lifeCanvas");
@@ -85,6 +91,7 @@ function normalizedValue(value, max) {
 }
 
 function getCurrentAge() {
+
     return integerValue(currentAgeInput.value, 120);
 }
 
@@ -121,8 +128,7 @@ function createInitialRows() {
 
 /* ========================================
    取得有效生命事件
-
-   保留舊版 PDF 所使用的資料格式
+   保留 PDF 使用的原有資料格式
 ======================================== */
 
 function getPoints() {
@@ -139,19 +145,12 @@ function getPoints() {
             }
 
             return {
-
                 xAge: age,
-
                 eventAge: String(age),
-
                 feeling: score,
-
                 eventText: row.text.trim(),
-
                 rowIndex: index,
-
                 source: row
-
             };
 
         })
@@ -181,7 +180,6 @@ function selectRow(row) {
         );
 
     });
-
 }
 
 /* ========================================
@@ -196,20 +194,16 @@ function createInput(row, index, config) {
         "input-group " + config.className;
 
     const label = document.createElement("label");
-
     const input = document.createElement("input");
 
     input.id =
         "event-" + index + "-" + config.key;
 
     label.htmlFor = input.id;
-
     label.textContent = config.label;
 
     input.type = config.type;
-
     input.placeholder = config.placeholder;
-
     input.value = row[config.key];
 
     input.dataset.field = config.key;
@@ -225,7 +219,6 @@ function createInput(row, index, config) {
     input.addEventListener("focus", function() {
 
         selectRow(row);
-
         drawChart();
 
     });
@@ -235,9 +228,7 @@ function createInput(row, index, config) {
         row[config.key] = input.value;
 
         selectRow(row);
-
         drawChart();
-
         scheduleSave();
 
     });
@@ -254,7 +245,6 @@ function createInput(row, index, config) {
         }
 
         drawChart();
-
         scheduleSave();
 
     });
@@ -263,7 +253,6 @@ function createInput(row, index, config) {
     group.appendChild(input);
 
     return group;
-
 }
 
 /* ========================================
@@ -283,10 +272,11 @@ function renderRows() {
         const number = document.createElement("div");
 
         number.className = "event-number";
-
         number.textContent = index + 1;
 
         card.appendChild(number);
+
+        /* 當時年齡 */
 
         const ageGroup = createInput(row, index, {
 
@@ -299,6 +289,8 @@ function renderRows() {
 
         });
 
+        /* 重要生命事件 */
+
         const textGroup = createInput(row, index, {
 
             key: "text",
@@ -309,23 +301,30 @@ function renderRows() {
 
         });
 
+        /* 幸福感分數 */
+
         const scoreGroup = createInput(row, index, {
 
             key: "score",
             className: "event-score",
-            label: "感受分數",
+            label: "幸福感分數",
             type: "number",
             max: 100,
             placeholder: "0～100"
 
         });
 
+        scoreGroup.querySelector("input").setAttribute(
+            "aria-describedby",
+            "happinessScoreGuide"
+        );
+
+        /* 移除事件 */
+
         const removeBtn = document.createElement("button");
 
         removeBtn.type = "button";
-
         removeBtn.className = "remove-event-btn";
-
         removeBtn.textContent = "×";
 
         removeBtn.setAttribute(
@@ -363,7 +362,6 @@ function renderRows() {
     });
 
     selectRow(selectedRow);
-
 }
 
 /* ========================================
@@ -420,7 +418,6 @@ function syncRowInputs(row) {
     if (scoreInput) {
         scoreInput.value = row.score;
     }
-
 }
 
 /* ========================================
@@ -430,7 +427,6 @@ function syncRowInputs(row) {
 function resizeCanvas() {
 
     const rect = canvas.getBoundingClientRect();
-
     const scale = window.devicePixelRatio || 1;
 
     canvas.width = Math.max(
@@ -448,7 +444,6 @@ function resizeCanvas() {
     );
 
     drawChart();
-
 }
 
 function getSize() {
@@ -459,31 +454,23 @@ function getSize() {
         w: rect.width,
         h: rect.height
     };
-
 }
 
 function chartArea() {
 
     const size = getSize();
-
     const small = size.w < 500;
 
     return {
-
         left: small ? 48 : 72,
-
         right: size.w - (small ? 22 : 42),
-
         top: 64,
-
         bottom: size.h - 56
-
     };
-
 }
 
 /* ========================================
-   年齡與感受分數座標
+   年齡與幸福感分數座標
 ======================================== */
 
 function ageToX(age) {
@@ -493,7 +480,6 @@ function ageToX(age) {
     return area.left +
         age / 120 *
         (area.right - area.left);
-
 }
 
 function feelingToY(score) {
@@ -503,7 +489,6 @@ function feelingToY(score) {
     return area.bottom -
         score / 100 *
         (area.bottom - area.top);
-
 }
 
 function xToAge(x) {
@@ -517,7 +502,6 @@ function xToAge(x) {
     return Math.round(
         Math.max(0, Math.min(120, age))
     );
-
 }
 
 function yToFeeling(y) {
@@ -531,7 +515,6 @@ function yToFeeling(y) {
     return Math.round(
         Math.max(0, Math.min(100, score))
     );
-
 }
 
 /* ========================================
@@ -547,11 +530,8 @@ function drawChart() {
     }
 
     const area = chartArea();
-
     const points = getPoints();
-
     const currentAge = getCurrentAge();
-
     const small = size.w < 500;
 
     displayTitle.textContent = getChartTitle();
@@ -562,7 +542,9 @@ function drawChart() {
 
     ctx.fillRect(0, 0, size.w, size.h);
 
-    /* 圖表標題 */
+    /* ====================================
+       圖表標題
+    ==================================== */
 
     ctx.fillStyle = "#6c584c";
 
@@ -579,7 +561,38 @@ function drawChart() {
         size.w - 24
     );
 
-    /* 水平格線 */
+    /* ====================================
+       幸福感區間背景
+       以 50 分為中間基準
+    ==================================== */
+
+    const midpoint = feelingToY(50);
+
+    /* 50～100 分：淡綠色 */
+
+    ctx.fillStyle = "#f0f4e9";
+
+    ctx.fillRect(
+        area.left,
+        area.top,
+        area.right - area.left,
+        midpoint - area.top
+    );
+
+    /* 0～50 分：淡暖棕色 */
+
+    ctx.fillStyle = "#f8eee6";
+
+    ctx.fillRect(
+        area.left,
+        midpoint,
+        area.right - area.left,
+        area.bottom - midpoint
+    );
+
+    /* ====================================
+       水平格線
+    ==================================== */
 
     ctx.font = small
         ? "11px sans-serif"
@@ -592,9 +605,14 @@ function drawChart() {
         const y = feelingToY(score);
 
         ctx.strokeStyle =
-            score === 50 ? "#c8cfb8" : "#e0ded2";
+            score === 50 ? "#87986a" : "#e0ded2";
 
-        ctx.setLineDash([4, 4]);
+        ctx.lineWidth =
+            score === 50 ? 1.8 : 1;
+
+        ctx.setLineDash(
+            score === 50 ? [7, 5] : [4, 4]
+        );
 
         ctx.beginPath();
         ctx.moveTo(area.left, y);
@@ -611,10 +629,13 @@ function drawChart() {
             area.left - 8,
             y + 4
         );
-
     }
 
-    /* 年齡格線 */
+    /* ====================================
+       年齡格線
+    ==================================== */
+
+    ctx.lineWidth = 1;
 
     const interval = small ? 20 : 10;
 
@@ -640,10 +661,11 @@ function drawChart() {
             x,
             area.bottom + 18
         );
-
     }
 
-    /* XY 軸 */
+    /* ====================================
+       XY 軸
+    ==================================== */
 
     ctx.strokeStyle = "#6c584c";
     ctx.lineWidth = 1.5;
@@ -651,9 +673,7 @@ function drawChart() {
     ctx.beginPath();
 
     ctx.moveTo(area.left, area.top);
-
     ctx.lineTo(area.left, area.bottom);
-
     ctx.lineTo(area.right, area.bottom);
 
     ctx.stroke();
@@ -690,39 +710,34 @@ function drawChart() {
     ctx.textAlign = "center";
 
     ctx.fillText(
-        "整體生命感受",
+        "整體幸福感受分數",
         0,
         0
     );
 
     ctx.restore();
 
-    /* 現在年齡 */
+    /* ====================================
+       現在年齡虛線
+    ==================================== */
 
     if (currentAge !== null) {
 
         const nowX = ageToX(currentAge);
 
         ctx.strokeStyle = "#87986a";
-
         ctx.setLineDash([6, 5]);
-
         ctx.lineWidth = 2;
 
         ctx.beginPath();
-
         ctx.moveTo(nowX, area.top);
-
         ctx.lineTo(nowX, area.bottom);
-
         ctx.stroke();
 
         ctx.setLineDash([]);
 
         ctx.fillStyle = "#65764c";
-
         ctx.font = "bold 12px sans-serif";
-
         ctx.textAlign = "center";
 
         ctx.fillText(
@@ -733,45 +748,39 @@ function drawChart() {
             ),
             area.top - 10
         );
-
     }
 
-    /* 生命軌跡連線 */
+    /* ====================================
+       生命軌跡連線
+    ==================================== */
 
     function line(x1, y1, x2, y2, dashed) {
 
         ctx.strokeStyle = "#a98467";
-
         ctx.lineWidth = 3;
-
         ctx.lineCap = "round";
 
-        ctx.setLineDash(dashed ? [8, 6] : []);
+        ctx.setLineDash(
+            dashed ? [8, 6] : []
+        );
 
         ctx.beginPath();
-
         ctx.moveTo(x1, y1);
-
         ctx.lineTo(x2, y2);
-
         ctx.stroke();
 
         ctx.setLineDash([]);
-
     }
 
     for (let i = 0; i < points.length - 1; i++) {
 
         const a = points[i];
-
         const b = points[i + 1];
 
         const x1 = ageToX(a.xAge);
-
         const y1 = feelingToY(a.feeling);
 
         const x2 = ageToX(b.xAge);
-
         const y2 = feelingToY(b.feeling);
 
         if (
@@ -790,7 +799,6 @@ function drawChart() {
                 y1 + (y2 - y1) * ratio;
 
             line(x1, y1, midX, midY, false);
-
             line(midX, midY, x2, y2, true);
 
         } else {
@@ -801,19 +809,18 @@ function drawChart() {
                 b.xAge > currentAge;
 
             line(x1, y1, x2, y2, dashed);
-
         }
-
     }
 
-    /* 生命事件點 */
+    /* ====================================
+       生命事件圓點與文字
+    ==================================== */
 
     const labelBoxes = [];
 
     points.forEach(function(point) {
 
         const x = ageToX(point.xAge);
-
         const y = feelingToY(point.feeling);
 
         const selected =
@@ -825,7 +832,9 @@ function drawChart() {
 
         ctx.beginPath();
 
-        ctx.arc(x, y, 10, 0, Math.PI * 2);
+        ctx.arc(
+            x, y, 10, 0, Math.PI * 2
+        );
 
         ctx.fill();
 
@@ -845,7 +854,7 @@ function drawChart() {
             y + 3
         );
 
-        /* 圖表文字 */
+        /* 事件文字 */
 
         const shortText =
             point.eventText.length > 12
@@ -859,7 +868,8 @@ function drawChart() {
         ctx.font =
             small ? "11px sans-serif" : "13px sans-serif";
 
-        const maxWidth = small ? 120 : 165;
+        const maxWidth =
+            small ? 120 : 165;
 
         const labelWidth = Math.min(
             ctx.measureText(label).width,
@@ -880,13 +890,9 @@ function drawChart() {
                 : y - 16;
 
         const candidates = [
-
             labelY,
-
             y + 26,
-
             y - 30
-
         ];
 
         let placed = false;
@@ -903,15 +909,10 @@ function drawChart() {
             }
 
             const box = {
-
                 left: labelX - labelWidth / 2,
-
                 right: labelX + labelWidth / 2,
-
                 top: labelY - 13,
-
                 bottom: labelY + 4
-
             };
 
             const overlaps =
@@ -929,19 +930,15 @@ function drawChart() {
             if (!overlaps) {
 
                 labelBoxes.push(box);
-
                 placed = true;
 
                 break;
-
             }
-
         }
 
         if (placed) {
 
             ctx.fillStyle = "#6c584c";
-
             ctx.textAlign = "center";
 
             ctx.fillText(
@@ -950,7 +947,6 @@ function drawChart() {
                 labelY,
                 maxWidth
             );
-
         }
 
     });
@@ -958,7 +954,7 @@ function drawChart() {
 }
 
 /* ========================================
-   點圖新增及拖曳
+   點擊圖表及拖曳事件
 ======================================== */
 
 function pointerPosition(event) {
@@ -966,13 +962,9 @@ function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
 
     return {
-
         x: event.clientX - rect.left,
-
         y: event.clientY - rect.top
-
     };
-
 }
 
 function findPoint(position) {
@@ -984,23 +976,16 @@ function findPoint(position) {
         const point = points[i];
 
         const distance = Math.hypot(
-
             position.x - ageToX(point.xAge),
-
             position.y - feelingToY(point.feeling)
-
         );
 
         if (distance < 18) {
-
             return point.source;
-
         }
-
     }
 
     return null;
-
 }
 
 canvas.addEventListener("pointerdown", function(event) {
@@ -1015,7 +1000,6 @@ canvas.addEventListener("pointerdown", function(event) {
     }
 
     const position = pointerPosition(event);
-
     const area = chartArea();
 
     let row = findPoint(position);
@@ -1042,7 +1026,6 @@ canvas.addEventListener("pointerdown", function(event) {
         if (!row) {
 
             row = emptyRow();
-
             rows.push(row);
 
         }
@@ -1056,13 +1039,10 @@ canvas.addEventListener("pointerdown", function(event) {
         );
 
         renderRows();
-
         scheduleSave();
-
     }
 
     activePointer = event.pointerId;
-
     draggingRow = row;
 
     selectRow(row);
@@ -1105,7 +1085,6 @@ function finishDragging(event) {
     }
 
     draggingRow = null;
-
     activePointer = null;
 
     if (canvas.hasPointerCapture(event.pointerId)) {
@@ -1115,11 +1094,9 @@ function finishDragging(event) {
     }
 
     scheduleSave();
-
 }
 
 canvas.addEventListener("pointerup", finishDragging);
-
 canvas.addEventListener("pointercancel", finishDragging);
 
 /* ========================================
@@ -1129,7 +1106,6 @@ canvas.addEventListener("pointercancel", finishDragging);
 userNameInput.addEventListener("input", function() {
 
     drawChart();
-
     scheduleSave();
 
 });
@@ -1137,7 +1113,6 @@ userNameInput.addEventListener("input", function() {
 currentAgeInput.addEventListener("input", function() {
 
     drawChart();
-
     scheduleSave();
 
 });
@@ -1148,7 +1123,6 @@ currentAgeInput.addEventListener("change", function() {
         normalizedValue(currentAgeInput.value, 120);
 
     drawChart();
-
     scheduleSave();
 
 });
@@ -1162,8 +1136,7 @@ futureGoalInput.addEventListener("input", function() {
 /* ========================================
    建立可編輯資料
 
-   保留原本 points、xAge、eventAge、
-   feeling、eventText 欄位
+   保留 PDF 使用的原有資料欄位
 ======================================== */
 
 function makeEditableData() {
@@ -1171,15 +1144,10 @@ function makeEditableData() {
     const points = getPoints().map(function(point) {
 
         return {
-
             xAge: point.xAge,
-
             eventAge: point.eventAge,
-
             feeling: point.feeling,
-
             eventText: point.eventText
-
         };
 
     });
@@ -1201,13 +1169,9 @@ function makeEditableData() {
         eventRows: rows.map(function(row) {
 
             return {
-
                 age: normalizedValue(row.age, 120),
-
                 text: row.text,
-
                 score: normalizedValue(row.score, 100)
-
             };
 
         }),
@@ -1217,7 +1181,6 @@ function makeEditableData() {
         savedAt: new Date().toISOString()
 
     };
-
 }
 
 /* ========================================
@@ -1244,13 +1207,9 @@ function getChartImage(type) {
             document.createElement("canvas");
 
         const ratio = Math.min(
-
             1,
-
             1600 / canvas.width,
-
             900 / canvas.height
-
         );
 
         output.width = Math.max(
@@ -1272,7 +1231,8 @@ function getChartImage(type) {
         );
 
         return output.toDataURL(
-            "image/jpeg", 0.85
+            "image/jpeg",
+            0.85
         );
 
     } finally {
@@ -1280,9 +1240,7 @@ function getChartImage(type) {
         selectedRow = previousSelection;
 
         drawChart();
-
     }
-
 }
 
 /* ========================================
@@ -1295,7 +1253,8 @@ function completedEventCount() {
 
     return getPoints().filter(function(point) {
 
-        const hasEvent = point.eventText !== "";
+        const hasEvent =
+            point.eventText !== "";
 
         const isPastOrPresent =
             age === null || point.xAge <= age;
@@ -1303,7 +1262,6 @@ function completedEventCount() {
         return hasEvent && isPastOrPresent;
 
     }).length;
-
 }
 
 /* ========================================
@@ -1324,7 +1282,8 @@ function saveJourney(markComplete) {
 
         const data = makeEditableData();
 
-        data.imageData = getChartImage("image/jpeg");
+        data.imageData =
+            getChartImage("image/jpeg");
 
         if (!LifeStorage.save("p5", data)) {
 
@@ -1350,7 +1309,6 @@ function saveJourney(markComplete) {
                 throw new Error("progress failed");
 
             }
-
         }
 
         dirty = false;
@@ -1376,9 +1334,7 @@ function saveJourney(markComplete) {
         );
 
         return false;
-
     }
-
 }
 
 /* ========================================
@@ -1398,7 +1354,6 @@ function scheduleSave() {
         saveJourney(false);
 
     }, 500);
-
 }
 
 saveBtn.addEventListener("click", function() {
@@ -1428,9 +1383,7 @@ function hasContent() {
                    row.score !== "";
 
         })
-
     );
-
 }
 
 nextBtn.addEventListener("click", function(event) {
@@ -1451,9 +1404,7 @@ nextBtn.addEventListener("click", function(event) {
             if (!leave) return;
 
             dirty = false;
-
         }
-
     }
 
     window.location.href = nextBtn.href;
@@ -1512,7 +1463,6 @@ clearBtn.addEventListener("click", function() {
     )) {
 
         return;
-
     }
 
     clearTimeout(saveTimer);
@@ -1525,7 +1475,6 @@ clearBtn.addEventListener("click", function() {
         ) {
 
             throw new Error("clear failed");
-
         }
 
         localStorage.removeItem(
@@ -1533,23 +1482,16 @@ clearBtn.addEventListener("click", function() {
         );
 
         dirty = false;
-
         selectedRow = null;
-
         draggingRow = null;
-
         activePointer = null;
 
         userNameInput.value = "";
-
         currentAgeInput.value = "";
-
         futureGoalInput.value = "";
 
         createInitialRows();
-
         renderRows();
-
         drawChart();
 
         status("已清除本頁紀錄");
@@ -1559,7 +1501,6 @@ clearBtn.addEventListener("click", function() {
         status(
             "清除暫存失敗，請檢查瀏覽器設定。"
         );
-
     }
 
 });
@@ -1573,7 +1514,6 @@ function downloadLink(url, filename) {
     const link = document.createElement("a");
 
     link.href = url;
-
     link.download = filename;
 
     document.body.appendChild(link);
@@ -1581,7 +1521,6 @@ function downloadLink(url, filename) {
     link.click();
 
     link.remove();
-
 }
 
 function fileName() {
@@ -1590,24 +1529,20 @@ function fileName() {
         userNameInput.value.trim() || "我的";
 
     return name.replace(
-
         /[\\/:*?"<>|]/g,
-
         "_"
-
     );
-
 }
 
 function dateString() {
 
     return new Date().toISOString().slice(0, 10);
-
 }
 
 downloadBtn.addEventListener("click", function() {
 
-    const image = getChartImage("image/png");
+    const image =
+        getChartImage("image/png");
 
     downloadLink(
 
@@ -1656,7 +1591,7 @@ exportJsonBtn.addEventListener("click", function() {
 });
 
 /* ========================================
-   舊版資料與新版資料相容
+   舊版與新版資料相容
 ======================================== */
 
 function normalizeData(data) {
@@ -1674,9 +1609,7 @@ function normalizeData(data) {
     }
 
     const source = Array.isArray(data.eventRows)
-
         ? data.eventRows
-
         : data.points;
 
     const normalizedRows = source.map(function(item) {
@@ -1692,6 +1625,7 @@ function normalizeData(data) {
         if (age === undefined) {
 
             age =
+
                 item.eventAge !== undefined &&
                 item.eventAge !== null &&
                 String(item.eventAge).trim() !== ""
@@ -1699,7 +1633,6 @@ function normalizeData(data) {
                     ? item.eventAge
 
                     : item.xAge;
-
         }
 
         return {
@@ -1719,7 +1652,6 @@ function normalizeData(data) {
             )
 
         };
-
     });
 
     while (normalizedRows.length < 3) {
@@ -1742,7 +1674,6 @@ function normalizeData(data) {
         futureGoal: String(data.futureGoal ?? "")
 
     };
-
 }
 
 function applyData(data) {
@@ -1752,21 +1683,15 @@ function applyData(data) {
     rows = normalized.rows;
 
     userNameInput.value = normalized.userName;
-
     currentAgeInput.value = normalized.currentAge;
-
     futureGoalInput.value = normalized.futureGoal;
 
     selectedRow = null;
-
     draggingRow = null;
-
     activePointer = null;
 
     renderRows();
-
     drawChart();
-
 }
 
 /* ========================================
@@ -1860,7 +1785,6 @@ function loadData() {
                 data = JSON.parse(oldData);
 
             }
-
         }
 
         if (data) {
@@ -1868,7 +1792,6 @@ function loadData() {
             applyData(data);
 
             loaded = true;
-
         }
 
         renderRows();
@@ -1879,13 +1802,7 @@ function loadData() {
 
             status("✓ 已恢復先前的探索紀錄");
 
-            /*
-               重新整理舊版年齡小數點，
-               更新至第三版儲存格式
-            */
-
             saveJourney(false);
-
         }
 
     } catch (error) {
@@ -1897,9 +1814,7 @@ function loadData() {
         status(
             "無法讀取先前紀錄，可匯入可編輯檔。"
         );
-
     }
-
 }
 
 /* ========================================
